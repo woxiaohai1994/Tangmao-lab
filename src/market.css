@@ -1,0 +1,26 @@
+.series:is(.sg-dollar,.sg-bidGrid,.sg-rising,.sg-falling,.sg-firstPrice,.sg-secondPrice,.sg-allPay,.sg-jarBid,.sg-unique){--scenery:linear-gradient(140deg,#ffe8af,#f4bd91)}
+.mk-wrap,.mk-gridgame,.mk-controls{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;height:96%;font-size:clamp(14px,5.5cqh,26px);color:#62391c}
+.mk-wrap small,.mk-controls small,.mk-markets span{font-size:clamp(12px,4.6cqh,20px)}
+.mk-wrap .icon{width:1.8em;height:1.8em;vertical-align:middle}
+.mk-bids,.mk-buttons,.mk-cards,.mk-numbers{display:flex;justify-content:center;gap:1cqw}
+.mk-bids>span,.mk-cards>span,.mk-markets>div{display:grid;place-items:center;background:#fff7df;border-radius:9px;padding:1.3cqh 1.1cqw;gap:.4cqh}
+.mk-bids>span{display:block}
+.mk-cards>span{width:22cqw;text-align:center}
+.mk-cards .current{outline:3px solid #197560;background:#e8ffcf}
+.sg-board :is(.mk-wrap,.mk-gridgame) button{padding:0;min-width:0;min-height:0;color:#523718;background:#fff9e1;box-shadow:0 3px #b27341;border-radius:12px;font:inherit}
+.sg-board .mk-buttons button{width:27cqw;height:18cqh;background:#177b72;color:white}
+.mk-gridgame{flex-direction:row}
+.mk-grid{display:grid;grid-template-columns:repeat(3,min(24cqh,13cqw));grid-template-rows:repeat(3,min(24cqh,13cqw));gap:2cqh}
+.sg-board .mk-grid button{opacity:1;font-size:clamp(22px,12cqh,56px);line-height:1}
+.sg-board .mk-grid .team-1{color:#076cac}
+.sg-board .mk-grid .team-2{color:#cc4511}
+.mk-controls{width:48%}
+.mk-controls>div{display:grid;grid-template-columns:repeat(5,9cqw);gap:2cqh .65cqw}
+.mk-controls button,.mk-numbers button{height:min(16cqh,59px)}
+.mk-numbers button{width:min(7.9cqw,64px)}
+.mk-markets{display:grid;grid-template-columns:repeat(var(--cols),min(30cqw,232px));gap:2cqh 1cqw}
+.mk-stalls{display:grid;gap:1cqh;justify-items:center}
+.mk-stalls>div{display:flex;gap:.55cqw}
+.mk-stalls b{background:#fff6d4;text-align:center;min-width:6cqw;border-radius:8px;line-height:1.32}
+.mk-stalls .repeated{color:#95665c;text-decoration:line-through 2px #bc411d}
+.mk-stalls strong{color:#135e4d;padding-left:2cqw}

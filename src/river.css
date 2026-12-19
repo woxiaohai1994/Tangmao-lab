@@ -1,0 +1,88 @@
+.panel.river{width:min(1080px,96vw);max-height:calc(100dvh - 22px);padding:clamp(8px,1.8vmin,17px);background:linear-gradient(#fffcf2,#fff6d9);--font:clamp(14px,2.4vmin,20px)}
+.river [hidden]{display:none}
+.river header{gap:clamp(10px,2.4vw,30px);margin-bottom:clamp(6px,1.5vmin,12px)}
+.river .tools{gap:9px}
+.rv-game{overflow:auto;scrollbar-width:thin;padding-bottom:6px}
+.rv-scene{position:relative;isolation:isolate;overflow:hidden;height:min(49vw,60dvh,480px);border-radius:24px;container-type:size}
+.rv-land{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.rv-talk{position:absolute;left:50%;transform:translateX(-50%);top:2.4%;max-width:94%;width:max-content;border-radius:40px;background:#fffef3f5;padding:1.5cqh 2cqw;box-shadow:0 3px #449d9d55;font-size:clamp(14px,5cqh,23px);color:#204e54;line-height:1.15;text-align:center}
+.rv-error .rv-talk{color:#9e2823;background:#ffefe3}
+.rv-won .rv-talk{color:#135c40;background:#ffffc0}
+.rv-shore{position:absolute;top:18%;height:44%;width:30%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;--size:min(12cqw,29cqh)}
+.rv-shore[data-size="2"]{--size:min(11cqw,25cqh)}
+.rv-shore[data-size="3"]{--size:min(8.8cqw,23cqh)}
+.rv-shore:is([data-size="4"],[data-size="5"],[data-size="6"]){--size:min(8.8cqw,17cqh)}
+.rv-shore>b{background:#efffd6;border:2px solid #fffadf;box-shadow:0 2px #568d506e;padding:0 1.3cqw;border-radius:22px;color:#2c6b3b;text-align:center;font-size:clamp(12px,4.1cqh,18px);line-height:1.32;white-space:nowrap;z-index:1}
+.rv-shore.here>b{color:#733c16;background:#ffe486}
+.rv-shore>div{width:100%;flex:1;display:flex;align-content:center;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:min(1cqw,2cqh);row-gap:1.2cqh}
+.rv-shore[data-size="4"]>div{max-width:calc(2 * var(--size) + 2cqw)}
+.rv-shore:is([data-size="5"],[data-size="6"])>div{max-width:calc(3 * var(--size) + 3cqw)}
+.river .suggested{outline:3px solid #ffe345;outline-offset:1px;filter:drop-shadow(0 0 4px white)}
+.rv-item{width:var(--size);height:var(--size);background:linear-gradient(#fffceb,#ffe897);border-radius:50%;border:clamp(2px,.7cqh,4px) solid #fff;box-shadow:0 3px #db9349,0 6px 5px #356a3a5c;position:relative}
+.rv-item>.icon{width:90%;height:90%;margin-top:-8%;filter:drop-shadow(0 2px 1px #814b3335)}
+.rv-item span{position:absolute;bottom:-4%;left:50%;transform:translateX(-50%);color:#603911;background:#fff9db;border-radius:16px;font-size:clamp(11px,3.55cqh,17px);line-height:1.18;padding:0 .5em;white-space:nowrap}
+.rv-item em{position:absolute;top:-6%;right:-9%;border:1.5px solid #fff;box-shadow:0 2px #93492859;background:#b94523;color:white;font-size:clamp(10px,3.4cqh,16px);padding:0 .27em;font-style:normal;border-radius:22px}
+.rv-item:disabled{background:#ebffb3;border-color:#f5ffe2;box-shadow:0 3px #5aa64a}
+.rv-item.first{animation:rv-pulse 1.2s ease-in-out infinite alternate}
+@keyframes rv-pulse{to{box-shadow:0 3px #db9349,0 0 0 8px #fffacf82}}
+.rv-item.unsafe{border-color:#fb5e43;box-shadow:0 0 0 3px #fffbdd;background:#ffd4af;animation:rv-shake .18s alternate 4}
+@keyframes rv-shake{to{translate:4px}}
+.rv-boat{width:min(29cqw,60cqh);position:absolute;bottom:2%;transform:translateX(-50%)}
+.rv-boat>svg{position:relative;width:100%;display:block;pointer-events:none}
+.rv-boat.sailing{transition:left .51s ease-in-out;animation:rv-rock .5s ease-in-out}
+@keyframes rv-rock{50%{translate:0 -6px;rotate:2deg}}
+.rv-deck,.rv-seats{display:flex;align-items:flex-end;justify-content:center}
+.rv-deck{width:100%;margin-bottom:-3%;gap:1.2cqh}
+.rv-deck>.icon{width:31%;height:auto;filter:drop-shadow(0 2px 1px #126a9860)}
+.rv-seats{gap:1cqh}
+.rv-seats span,.rv-aboard{width:min(8cqw,16cqh);height:min(8cqw,16cqh);border:2px dashed #ffffffd4;border-radius:32%;background:#e5ffff44;color:#fff;font-size:min(6cqw,12cqh);display:grid;place-items:center;line-height:1}
+.rv-aboard{border:2px solid #ffed99;background:#fff4c3}
+.rv-aboard.wide{width:min(16cqw,32cqh);border-radius:27px}
+.rv-aboard>.icon{height:min(7.8cqw,15.8cqh);width:min(7.8cqw,15.8cqh)}
+.rv-diet{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,13px)}
+.rv-diet{color:#765026;font-size:min(1.66vw,2.25vmin,18px);min-height:clamp(40px,8dvh,63px);white-space:nowrap;gap:clamp(5px,.8vw,10px)}
+.rv-diet>b,.rv-pair{padding:3px .48em;border-radius:24px;background:#ffebbf;gap:.17em}
+.rv-pair{display:flex;align-items:center;min-height:2.35em;letter-spacing:0}
+.rv-pair span{display:flex;align-items:center}
+.rv-pair b{position:relative;font-size:.91em;color:#78401b;line-height:1.3em;padding:0 .47em 0 .16em;background:#ffd07b;clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%,14% 50%)}
+.rv-weight em{font-style:normal;background:#b94523;color:#fff;border-radius:16px;padding:0 .25em}
+.rv-pair .icon{width:1.8em;height:1.8em}
+.rv-weight{color:#a74020}
+.river .logic-speaking{outline:3px solid #078474;outline-offset:1px;border-radius:20px;background:#e0ffea;color:#115d55}
+.river .rv-seats.logic-speaking{background:#16687966;border-radius:12px;outline-color:#fff58f}
+.river .rv-count.logic-speaking,.river .rv-watch.logic-speaking{outline:none;background:#d9f5d4;box-shadow:0 0 0 4px #d9f5d4}
+.rv-bar [data-act="rvHint"]{background:#ffde83}
+@media(max-width:960px){
+  .rv-diet{font-size:min(1.66vw,14px);gap:6px}
+}
+@media(max-height:540px),(max-width:800px){
+  .rv-scene{height:min(50vw,calc(100dvh - 178px));border-radius:16px}
+  .rv-talk{font-size:clamp(13px,5.2cqh,18px)}
+  .rv-shore{top:15.5%;height:49%}
+  .rv-shore:is([data-size="4"],[data-size="5"],[data-size="6"]){--size:min(8.8cqw,19cqh)}
+  .rv-shore>b{border-width:1px}
+  .rv-item span{display:none}
+  .rv-item em{font-size:10px;border-width:1px;padding:0 .13em}
+  .rv-shore:has(.rv-item.unsafe) .rv-item.unsafe{box-shadow:0 0 0 2px white}
+  .rv-boat{width:min(29cqw,59cqh);bottom:0}
+  .rv-seats span,.rv-aboard{height:min(8.5cqw,18cqh);width:min(8.5cqw,18cqh)}
+  .rv-item>.icon{margin:0}
+  .rv-diet{font-size:12px;gap:4px;min-height:36px}
+  .rv-pair{padding:2px 4px}
+}
+@media(max-height:410px){
+  .panel.river{padding:5px 9px 7px}
+  .river header{margin-bottom:5px}
+  .rv-scene{height:calc(100dvh - 171px)}
+  .rv-shore>b{font-size:11px}
+  .rv-shore>div{row-gap:1.4cqh}
+  .rv-talk{padding-block:2px}
+}
+@media(max-width:680px){
+  .rv-diet{font-size:11px;gap:3px}
+  .rv-pair .icon{width:1.65em;height:1.65em}
+  .rv-pair{padding:2px 3px;gap:1px;min-height:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv-item.first,.rv-item.unsafe,.rv-boat.sailing{transition:none;animation:none}
+}

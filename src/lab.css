@@ -1,0 +1,31 @@
+.sg-eggTower,.sg-beadsLock{--scenery:radial-gradient(ellipse at 90% 100%,#74dcd4 0 22%,transparent 22.4%),linear-gradient(#7edbff,#fff4c7 84%,#ffcc83 84%)}
+.lab-split{position:absolute;inset:3% 3% 6%;display:flex;gap:2%;text-align:center;font-size:clamp(14px,4.2cqh,23px)}
+.lab-record{display:flex;flex-direction:column;width:43%;padding:2cqh .7cqw;background:#fffbee;border-radius:4cqh;box-shadow:0 1cqh #cb9b5b}
+.lab-list{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1}
+.lab-line{display:grid;grid-template-columns:10% 52% 19% 19%;align-items:center;padding:1cqh 0;border-bottom:1px dashed #dec69e}
+.lab-line span,.lab-palette,.lab-slots,.lab-eggs,.lab-finish,.lab-floors,.lab-result{display:flex;justify-content:center;align-items:center}
+.lab-line strong,.lab-result{color:#087366}
+.lab-line b,.lab-result.broken{color:#ad4a24}
+.lab-line .icon{width:min(4.7cqw,10cqh);height:min(4.7cqw,10cqh)}
+.lab-empty{margin:7cqh auto;color:#916438}
+.lab-lock,.lab-tower{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;color:#214e61}
+.lab-palette,.lab-slots{gap:1.2cqw}
+.lab-slots{padding:3cqh 2cqw;background:#99532b;box-shadow:0 -1.5cqh #db893a,0 1.5cqh #68391f;border-radius:4cqh}
+.sg-board .lab-slot,.sg-board .lab-piece{width:min(9cqw,21cqh);aspect-ratio:1;padding:0;border-radius:50%;font-size:clamp(20px,10cqh,48px);background:#fff6cc;box-shadow:0 1cqh #b87138}
+.sg-board .lab-slot:disabled{opacity:1;filter:none}
+.lab-slot .icon,.lab-piece .icon{width:90%;height:90%}
+.sg-board .lab-piece{background:white;box-shadow:0 1.3cqh #c48f50}
+.sg-board .lab-piece:disabled{opacity:.35}
+.sg-eggTower .lab-record{width:23%}
+.lab-eggs{gap:.25em;border-bottom:1px dashed #bf8f4c;font-size:1.2em}
+.lab-eggs .icon{width:12cqh;height:12cqh}
+.lab-result{justify-content:space-around;padding:.2em}
+.lab-range{background:#fffde2;padding:.12em 1em;border-radius:2em}
+.lab-ranges{display:grid;grid-template-columns:repeat(5,1fr);gap:1.8cqh 1cqw}
+.lab-floors{gap:2cqh 1.4cqw;width:100%;flex-wrap:wrap}
+.lab-ranges button,.lab-floors button{background:#fff8e1;box-shadow:0 2px #ad7035;border-radius:1.8cqh;padding:0;width:12cqw;font-size:clamp(13px,4cqh,21px);height:13cqh}
+.lab-ranges .active{background:#20877c;color:white;box-shadow:0 2px #125348}
+.lab-floors button{background:#ffdf75;font-size:1.3em;height:16cqh;box-shadow:0 3px #ba713d}
+.lab-tower:not(:has(.lab-ranges)) .lab-floors button{height:23cqh}
+.lab-finish{font-size:2em}
+.lab-finish .icon{width:1.7em;height:1.7em}

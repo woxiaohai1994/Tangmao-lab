@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>爪爪岛 · 家人录音</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="phoneHome">
+  <h1>给家人录一段声音</h1>
+  <p id="phoneMessage" role="status">录好后可以先听一遍，再送回配对的电脑。</p>
+  <button id="phoneRecord" class="action">用这台设备录音</button>
+</section>
+<dialog id="mic" aria-labelledby="micTitle">
+  <h2 id="micTitle">亲自录一句</h2>
+  <label id="nameBox" hidden>音色名称<input id="familyName" placeholder="例如妈妈、爷爷" maxlength="16" autocomplete="off"></label>
+  <p id="micLine"></p>
+  <div id="phoneBox" hidden>
+    <img id="phoneQR" alt="用手机或 iPad 扫码录音">
+    <small>连同一 Wi-Fi 后扫码，5 分钟内有效。录好后回到电脑试听。</small>
+    <details id="phoneTrust"><summary>设备连接说明</summary><small id="phoneHelp"></small></details>
+  </div>
+  <p id="micStatus" role="status"></p>
+  <audio id="micAudio" controls hidden></audio>
+  <small id="micNotice"></small>
+  <div class="head wrap">
+    <button id="micCancel" class="plain">取消</button><div class="push"></div>
+    <button id="phoneStart" hidden>手机或 iPad 录音</button>
+    <button id="micStart">开始录音</button>
+    <button id="micStop" class="action" hidden>停止录音</button>
+    <button id="micAccept" class="action" hidden>用作草稿</button>
+  </div>
+</dialog>
+<script type="module" src="phone.js"></script>
+</body></html>

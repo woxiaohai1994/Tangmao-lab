@@ -125,7 +125,7 @@ export function useSkill(s,id,now=Date.now()){
 function member(id){return {name:animals[id].name,affection:25,fullness:80,moodUntil:Date.now()+fullMoodTime,outfit:'none',fed:0,played:0}}
 export function newGame(){
   return {
-    profile:null,version:1,rangeVersion:2,morningAt:0,ownsShip:false,reefStars:0,sound:true,music:true,level:'50',coins:0,
+    profile:null,version:1,rangeVersion:2,morningAt:0,ownsShip:false,reefStars:0,logic:{},sound:true,music:true,level:'50',coins:0,
     xp:0,xpDay:{date:today(),count:0},
     limit:defaultLimit,daily:newDay(),cropDay:{date:today(),count:0},fishingDay:{date:today(),count:0},
     mushroomDay:{date:today(),count:0},harvestToday:newHarvest(),blessing:{date:'',surprise:''},
@@ -184,6 +184,16 @@ export function validate(state){
       (!Object.hasOwn(q,'miss')||typeof q.miss==='boolean'&&!(q.miss&&q.ok))))throw Error('存档不完整')
   const firstInHistory=state.recent.filter(q=>q.ok).length
   if(firstInHistory>state.first||state.recent.length-firstInHistory>state.total-state.first)throw Error('练习记录不完整')
+  // Old islands have no puzzle scores. Ignore damaged optional scores
+  // without making the rest of a saved island unusable.
+  const half=v=>typeof v==='number'&&int(2*v)
+  const validScore=row=>row===null||row?.best>0&&(row.points!==undefined
+    ? half(row.points)&&half(row.best)&&row.points<=row.best&&row.moves===undefined
+    : int(row.moves)&&int(row.best)&&(!row.moves||row.moves>=row.best))
+  if(!state.logic||typeof state.logic!=='object'||Array.isArray(state.logic))state.logic={}
+  for(const [id,rows] of Object.entries(state.logic)){
+    if(!Array.isArray(rows)||!rows.every(validScore))delete state.logic[id]
+  }
   if(!Object.hasOwn(state,'morningAt'))state.morningAt=0
   if(!int(state.morningAt,8e15))throw Error('小岛时间不完整')
   if(!Object.hasOwn(state,'ownsShip'))state.ownsShip=false

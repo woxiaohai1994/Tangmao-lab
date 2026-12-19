@@ -1,5 +1,7 @@
 // Row-major cell numbers are used for selections. Paths use [column, row]
 // centres, with a single free ring outside the board for going around edges.
+// Any route through free cells is allowed: turns are unlimited, so the path
+// is simply the shortest open route, with straight runs merged into corners.
 const legacyPictures = [
   'dog','berry','duck','bunny','fish','cat','leaf','ball',
   'corn','bow','fox','shell','carrot','cookie','water','bee'
@@ -28,7 +30,7 @@ const pictures = [
 ]
 
 // Each size spans several stages. Later stages of the same size favour
-// longer, more indirect connections. A picture has exactly one partner.
+// longer, more winding connections. A picture has exactly one partner.
 export const linkLevels = [
   [6,5,3], [6,6,3], [7,6,2], [8,6,3], [8,7,3], [8,8,2],
   [9,8,3], [10,8,3], [11,8,3], [12,8,3], [12,9,2]
@@ -42,39 +44,95 @@ export function linkPath({cols,rows,tiles}, a, b) {
   const start = [a%cols, Math.floor(a/cols)]
   const end = [b%cols, Math.floor(b/cols)]
   const [sx,sy] = start, [tx,ty] = end
-  const free = (x,y)=>x<0 || x>=cols || y<0 || y>=rows || tiles[y*cols+x]==null
-  function horizontal(x,u,y) {
-    for (let i=Math.min(x,u)+1; i<Math.max(x,u); i++) if (!free(i,y)) return false
-    return true
-  }
-  function vertical(y,v,x) {
-    for (let i=Math.min(y,v)+1; i<Math.max(y,v); i++) if (!free(x,i)) return false
-    return true
-  }
-  if ((sy===ty && horizontal(sx,tx,sy)) || (sx===tx && vertical(sy,ty,sx))) return [start,end]
-  if (sx!==tx && sy!==ty) {
-    if (free(tx,sy) && horizontal(sx,tx,sy) && vertical(sy,ty,tx)) return [start,[tx,sy],end]
-    if (free(sx,ty) && vertical(sy,ty,sx) && horizontal(sx,tx,ty)) return [start,[sx,ty],end]
-  }
-  // Two bends can only make H-V-H or V-H-V. Prefer the shortest detour.
-  let best=null, distance=Infinity
-  if (sy!==ty) for (let x=-1; x<=cols; x++) {
-    const d=Math.abs(sx-x)+Math.abs(tx-x)+Math.abs(ty-sy)
-    if (d>=distance || !free(x,sy) || !free(x,ty)) continue
-    if (horizontal(sx,x,sy) && vertical(sy,ty,x) && horizontal(x,tx,ty)) {
-      distance=d
-      best=[start,[x,sy],[x,ty],end]
+  const width=cols+2, height=rows+2, total=width*height
+  const key=(x,y)=>(y+1)*width+(x+1)
+  const startKey=key(sx,sy), goalKey=key(tx,ty)
+  const free=(x,y)=>x<0 || x>=cols || y<0 || y>=rows || tiles[y*cols+x]==null
+  const steps=[[0,-1],[1,0],[0,1],[-1,0]]
+  // Breadth-first search for the shortest route through free cells (plus the
+  // outer ring). Turns are unlimited, so every reachable pair can be cleared.
+  const dist=new Int16Array(total).fill(-1)
+  const queue=new Int32Array(total)
+  let head=0,tail=0
+  dist[startKey]=0
+  queue[tail++]=startKey
+  while(head<tail) {
+    const current=queue[head++]
+    const x=current%width-1, y=Math.floor(current/width)-1
+    for(const [dx,dy] of steps) {
+      const u=x+dx, v=y+dy
+      if(u<-1 || u>cols || v<-1 || v>rows) continue
+      const next=key(u,v)
+      if(dist[next]!==-1) continue
+      if(next!==goalKey && !free(u,v)) continue
+      dist[next]=dist[current]+1
+      queue[tail++]=next
     }
   }
-  if (sx!==tx) for (let y=-1; y<=rows; y++) {
-    const d=Math.abs(sy-y)+Math.abs(ty-y)+Math.abs(tx-sx)
-    if (d>=distance || !free(sx,y) || !free(tx,y)) continue
-    if (vertical(sy,y,sx) && horizontal(sx,tx,y) && vertical(y,ty,tx)) {
-      distance=d
-      best=[start,[sx,y],[tx,y],end]
+  if(dist[goalKey]===-1) return null
+  // Among shortest routes, prefer the one with the fewest bends so the drawn
+  // line stays tidy. DP follows the distance layers from the start.
+  const INF=1<<30
+  const best=new Int32Array(total*4).fill(INF)
+  const prev=new Int32Array(total*4).fill(-1)
+  for(let d=0; d<4; d++) {
+    const u=sx+steps[d][0], v=sy+steps[d][1]
+    if(u<-1 || u>cols || v<-1 || v>rows) continue
+    const next=key(u,v)
+    if(dist[next]!==1) continue
+    best[next*4+d]=0
+    prev[next*4+d]=-2
+  }
+  const targetDist=dist[goalKey]
+  for(let k=1; k<targetDist; k++) {
+    for(let at=0; at<total; at++) {
+      if(dist[at]!==k) continue
+      const x=at%width-1, y=Math.floor(at/width)-1
+      for(let d=0; d<4; d++) {
+        const turns=best[at*4+d]
+        if(turns===INF) continue
+        for(let nd=0; nd<4; nd++) {
+          const u=x+steps[nd][0], v=y+steps[nd][1]
+          if(u<-1 || u>cols || v<-1 || v>rows) continue
+          const next=key(u,v)
+          if(dist[next]!==k+1) continue
+          const slot=next*4+nd
+          const cost=turns+(d===nd?0:1)
+          if(cost<best[slot]) {
+            best[slot]=cost
+            prev[slot]=at*4+d
+          }
+        }
+      }
     }
   }
-  return best
+  let dir=-1, fewest=INF
+  for(let d=0; d<4; d++) {
+    if(best[goalKey*4+d]<fewest) {
+      fewest=best[goalKey*4+d]
+      dir=d
+    }
+  }
+  if(dir===-1) return null
+  // Walk back from the goal, then drop every cell in the middle of a straight run.
+  const cells=[]
+  for(let state=goalKey*4+dir; ; state=prev[state]) {
+    const at=Math.floor(state/4)
+    cells.push([at%width-1,Math.floor(at/width)-1])
+    if(at===startKey) break
+    if(prev[state]===-2) {
+      cells.push([sx,sy])
+      break
+    }
+  }
+  cells.reverse()
+  const path=[cells[0]]
+  for(let i=1; i<cells.length-1; i++) {
+    const [x,y]=cells[i-1], [u,v]=cells[i], [p,q]=cells[i+1]
+    if((u-x)*(q-v)!==(v-y)*(p-u)) path.push(cells[i])
+  }
+  path.push(cells.at(-1))
+  return path
 }
 
 export function removePair(board,a,b) {

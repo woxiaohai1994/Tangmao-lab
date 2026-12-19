@@ -1,3 +1,4 @@
+import {mealsByPet} from './voiceCues.js'
 import {nameOf,islandName,normalizeProfile} from './profile.js'
 import {setAvatar} from './avatar.js'
 import {openAvatarEditor} from './avatarEditor.js'
@@ -28,12 +29,24 @@ import {scarecrowSite} from './farm.js'
 import {makeHeartCue} from './heart.js'
 import {titleScreen} from './title.js'
 import {atlas,alignMap,alignLand,alignDoors,alignNeighbors,floatingControls} from './atlas.js'
+import {openFamilyGuide} from './familyGuide.js'
+import {gameHall,categories} from './logicHall.js'
+import {logicRecords} from './logicRecords.js'
+import {seriesGames} from './seriesView.js'
+import {playAuction} from './auctionView.js'
+import {playFox} from './foxView.js'
+import {playShells} from './shellView.js'
+import {playPearls} from './pearlView.js'
+import {playJuice} from './juiceView.js'
+import {playRiver} from './riverView.js'
 import {seaside} from './seaside.js'
 import {makeWorld} from './world.js'
 import {play,say,unlockAudio,hush,setMusicScene,configureAudio,playingAudio} from './sound.js'
 import {pray,catchButterfly,treasureValues,sellTreasure,key,animals,names,gear,toys,cans,login,ingredients,gather,remainingHarvest,newGame,validate,buy,adopt,buyShip,startCooking,finishCooking,redeemInvitation,startGroveRound,feed,love,garden,cropLeft,cropQuestion,answerCrop,fishingLeft,answerFishing,question,answer,give,today,waterAll,hint,canGoOut,moodValue,playWithToy,playerRank,addXp,dailyStatus,rewardLimits} from './game.js'
 import {i,ib,button,hud,makePanel,growthTime,gardenTip,noCropQuiz,skillSpeech,fishing} from './views.js'
 
+let hallTab=0,hallScroll=0
+const logicGames={shells:playShells,pearls:playPearls,river:playRiver,juice:playJuice,fox:playFox,auction:playAuction,...seriesGames}
 const $=sel=>document.querySelector(sel)
 const game=$('#game'),dialog=$('#dialog'),bar=$('#hud'),action=$('#action'),land=$('#landmarks')
 const toast=$('#toast'),askBox=$('#askFirst'),toybox=$('#toybox')
@@ -52,7 +65,11 @@ try{
 }catch{loaded=false}
 let locked=false,editor=null
 const playLimit=createPlayLimit({onChange:syncLimit})
-const family=familyPanel(playLimit)
+const family=familyPanel(playLimit,active=>{
+  if(active)playLimit.pause()
+  else if(!opening)playLimit.start()
+  configureAudio(active||locked?{sound:false,music:false}:opening?{sound:s.sound,music:true}:s)
+})
 
 function applyProfile(){
   setAvatar(s.profile)
@@ -128,7 +145,7 @@ function message(text,ico='',duration=1900,voice=''){
   toast.classList.remove('upgrade')
   toast.innerHTML=(ico?i(ico):'')+'<b>'+text+'</b>'
   toast.classList.add('show')
-  if(voice)say(voice)
+  if(voice)say(voice,undefined,text===voice?toast.querySelector('b'):null)
   toastTimer=setTimeout(()=>toast.classList.remove('show'),duration)
 }
 function burst(icon='star',count=15,x=innerWidth*.5,y=innerHeight*.49){
@@ -182,6 +199,11 @@ function commit(prelude){
 }
 function rewardSpeech(line){
   return q.done&&q.reward?.rewarded&&!dailyStatus(s).left?[line,'算术金币领完啦，明天再来吧！']:line
+}
+function readPanel(){
+  // Keep price badges, counters and equations intact. These greetings are dialogue.
+  const target=['poolAsk','offer','adopt','sell'].includes(page)?dialog.querySelector('.greeting'):null
+  say(read,undefined,target)
 }
 function show(pageName='',section='',speak=true){
   nightSignal()
@@ -292,6 +314,18 @@ function show(pageName='',section='',speak=true){
     say(read)
     return
   }
+  if(page==='logicHall'){
+    world.showPet(null)
+    dialog.classList.toggle('again',current===page)
+    dialog.innerHTML=gameHall(s,hallTab)
+    dialog.querySelector('.lg-grid').scrollTop=hallScroll
+    return
+  }
+  if(Object.hasOwn(logicGames,page)){
+    world.showPet(null)
+    mini=logicGames[page](dialog,s,burst,logicRecords(s,page,save))
+    return
+  }
   if(page==='pool'||page==='dig'){
     game.dataset.mode=page
     dialog.innerHTML='';world.showPet(null)
@@ -334,7 +368,7 @@ function show(pageName='',section='',speak=true){
   if(page==='adopt')world.showPet($('#model'),sub,'none')
   else if(page==='pets')world.showPet($('#model'),s.active,companion().outfit)
   else world.showPet(null)
-  if(speak&&page!=='settings'&&page!=='recent')say(read)
+  if(speak&&page!=='settings'&&page!=='recent')readPanel()
 }
 function notifyChanged(text='',ico='check',effect='collect',voice='',rerender=true){
   commit()
@@ -491,7 +525,7 @@ function checkMoods(){
   if(!askBox.open&&['home','friends','pets','skills','math','garden','cropQuiz'].includes(page))show(page,sub,false)
   if(!moodValue(companion())){
     game.querySelectorAll('.time-skill,.penguin-bonus,.dog-bonus,.pet-help').forEach(el=>el.remove())
-    mini?.refreshHint()
+    mini?.refreshHint?.()
   }
   if(!page&&!moodValue(companion()))message(companion().name+'想陪玩，回家看看吧！','sad',3100,sadLine)
 }
@@ -541,7 +575,7 @@ function onMove(project,p,moving,t,fish,pos,trailPoint,elf){
     if(!tap.hidden)position(tap,trailPoint)
     return
   }
-  if(mini){mini.align(project);return}
+  if(mini){mini.align?.(project);return}
   if(page==='fishing'){
     fish?.forEach((point,index)=>position(action.querySelector('.fish-'+index),point))
   }else if(page==='map'){
@@ -826,12 +860,29 @@ function run(value,confirmed=false){
     mini.press(act,Number(k))
     return
   }
+  if(page==='logicHall'&&Object.hasOwn(logicGames,act)){
+    hallScroll=dialog.querySelector('.lg-grid').scrollTop
+    show(act)
+    return
+  }
   if(['pets','home','kitchen','friends'].includes(act)&&room!=='home'){guideDoor('home');return}
   if(act==='shop'&&(room!=='store'||!['shop','offer'].includes(page))){guideDoor('store',k);return}
   switch(act){
     case 'door':
       if(!page&&['home','store','library'].includes(k)){
         room=k;show(room);play('open')
+      }
+      break
+    case 'logicHall':
+      if(page==='map'){hallTab=0;hallScroll=0;show(act)}
+      break
+    case 'familyGuide':
+      if(page==='logicHall'){hush();openFamilyGuide(dialog)}
+      break
+    case 'category':
+      if(page==='logicHall'&&categories[Number(k)]){
+        hallTab=Number(k);hallScroll=0;show('logicHall')
+        dialog.querySelector('[aria-selected="true"]').focus({preventScroll:true})
       }
       break
     case 'mermaid':if(!page)show('ocean');break
@@ -961,7 +1012,9 @@ function run(value,confirmed=false){
       else if(!canGoOut(companion()))message(companion().name+'饿了，留在家里休息','satiety',2800,'伙伴饿啦，回家喂点好吃的吧！')
       break
     case 'exit':
-      if(page==='far')show(sub==='kingdom'&&!night?'library':'')
+      if(Object.hasOwn(logicGames,page))show('logicHall')
+      else if(page==='logicHall')show('map','',false)
+      else if(page==='far')show(sub==='kingdom'&&!night?'library':'')
       else if(page==='reef')show('ocean')
       else if(page==='cropQuiz')show('garden','',false)
       else if(page==='offer')show('shop',aisle,false)
@@ -983,7 +1036,7 @@ function run(value,confirmed=false){
       break
     case 'say':
       if(!s.sound){s.sound=true;configureAudio(s);commit()}
-      say(read)
+      readPanel()
       break
     case 'audio':case 'music':
       if(act==='audio')s.sound=!s.sound
@@ -1073,7 +1126,7 @@ function run(value,confirmed=false){
       world.celebrate()
       const full=companion().fullness-startFull,mood=moodValue(companion())-startMood
       const gain=(full?'饱食 +'+full:'饱食已满')+(mood?'　心情 +'+mood:'')
-      notifyChanged(gain+(res.prize?'　毛线 +1':''),'satiety',animals[s.active].voice,res.amount>2?'最喜欢这个啦！':'真好吃！')
+      notifyChanged(gain+(res.prize?'　毛线 +1':''),'satiety',animals[s.active].voice,mealsByPet[s.active][res.amount>2?1:0])
       burst('heart',7,innerWidth*.36,innerHeight*.49);break
     }
     case 'wear':
@@ -1163,7 +1216,7 @@ function tick(){
     if(page==='trail'&&s.blessing.date!==today())show()
     claimLogin()
     if(page==='fishing')q=question(s)
-    mini?.refreshHint()
+    mini?.refreshHint?.()
     if(!playingWith&&['math','fishing','cropQuiz','settings','garden','shop','friends','store','rewards','mushrooms','mushroomResult'].includes(page))show(page,sub,false)
   }
   if(!opening&&loaded)updatePot(now)

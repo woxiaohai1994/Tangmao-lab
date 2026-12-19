@@ -149,6 +149,34 @@ const artwork = {
     r(12,39,76,54,13,'honey','94512a',4)+gleam('M22 53Q22 48 32 48H45',4)+dot(50,62,10,'855031')+line('M50 65V77','855031',10)
 }
 
+// Two teams share a silhouette, but look in opposite directions.
+function islandFrog(tone,rim){
+  return both(e(22,73,18,14,tone,rim,4))+e(50,67,31,25,tone,rim,4)+
+    e(50,74,22,16,'shell')+both(e(32,88,17,6,tone,rim,3))+
+    p('M10 42Q7 27 16 23Q18 5 34 8Q43 8 48 16H58Q68 1 80 12Q89 16 88 29Q102 51 79 60Q48 73 21 60Q6 55 10 42Z',tone,rim,4)+
+    both(dot(33,28,13,'milk','55372b',2.6))+[37,71].map(x=>dot(x,28,8,'342537')+dot(x+2,24,3,'ffffff')).join('')+
+    both(e(25,47,8,4,'ff9d89'))+line('M42 47Q54 60 69 46','633222',3.5)+shine(19,22,4)
+}
+artwork.frog=islandFrog('clover','16734f')
+artwork.frogOrange=g('translate(100 0) scale(-1 1)',islandFrog('apricot','a64926'))
+artwork.tower=r(45,6,10,80,4,'wood','803b27')+r(6,79,88,13,6,'honey','944a28')+
+  ['red','sky','clover'].map((c,j)=>r(27-j*10,23+j*19,46+j*20,18,8,c,'813722')).join('')
+
+artwork.pony=both(p('M20 36Q5 14 16 4Q31 6 38 25Z','wood','65352a',4)+p('M20 28L17 12L30 27Z','ffb8a9'))+
+  p('M17 48C9 5 90 6 83 48L76 80L24 80Z','wood','663224',4)+
+  p('M38 19L63 19Q48 39 57 68H43Q51 41 38 19Z','shell')+
+  p('M20 38Q24 4 63 9Q80 10 83 30Q69 24 64 19Q63 28 44 34L47 23Q36 34 20 38Z','chestnut','632e1d',3)+
+  both(e(32,49,6,8,'2a2540')+dot(30,46,2.4,'ffffff')+e(25,57,6,3,'f79877'))+
+  e(50,76,34,19,'skin','65352a',4)+both(e(34,73,3,4,'733d2b'))+line('M43 81Q50 88 57 81','683125',3)
+artwork.egg=p('M50 5C28 5 11 44 11 61C11 105 89 105 89 61C89 44 72 5 50 5Z','milk','a7663d',4)+
+  gleam('M26 46Q29 34 38 25',7)+dot(28,66,6,'efbb77')+dot(44,76,4,'efbb77')+dot(69,52,8,'efbb77')
+artwork.fruitPear=line('M48 30Q48 14 59 6','724321',6)+
+  p('M51 20Q46 1 24 7Q25 26 51 20','budgie','38863c',3)+
+  p('M49 21C70 21 64 39 77 51C100 81 68 94 49 94C23 94 1 75 23 50C34 40 30 21 49 21Z','lemon','a27817',4)+gleam('M27 68Q26 62 33 56',6)
+artwork.fruitGrape=line('M46 38Q40 14 66 6','724321',6)+
+  p('M49 19Q37 1 16 8Q15 28 49 19','budgie','38863c',3)+
+  [[50,80],[35,58],[65,58],[22,36],[78,36],[50,37]].map(([x,y])=>dot(x,y,15,'grape','633285',3)+dot(x-5,y-5,4,'fff6fb')).join('')
+
 let counter = 0
 export function icon(name) {
   if(name==='player')return avatarIcon()
@@ -201,6 +229,10 @@ const cookie = rot(-14,
   [[37,32],[26,57],[62,53],[51,71],[83,16],[65,6]].map(([x,y])=>rot(x,r(x-6,y-6,12,12,4,'brown','864228',2),x,y)).join('')+
   line('M18 46H18M42 48H42M39 68H39M74 62H74','c67227',5))
 Object.assign(artwork,{
+  juice: r(20,22,60,71,16,'salt','297f82',4)+r(25,44,50,44,11,'amber')+
+    e(50,46,25,5,'lemon')+r(17,17,66,14,6,'mint','297f82',4)+
+    gleam('M31 40V64',5)+shine(31,73,3,3)+place(56,65,.34,star(50,50,1,'fff8bb','e68b0e'))+
+    p('M55 20Q58 0 85 5Q80 25 55 20Z','lime','378244',3),
   apple, fish, corn, cookie, leaf, berry:rot(14,strawberry), carrot:rot(36,root()),
   seed: rot(-13,r(17,12,66,81,8,'shell','a46138',4)+
     r(14,10,72,15,4,'clover','427d37',3)+r(14,78,72,14,4,'clover','427d37',3)+
@@ -288,6 +320,23 @@ function petEyes(y,nose) {
       p('M44 55C44 51 56 51 56 55Q55 60 50 61Q45 60 44 55Z',nose)+e(48,55,2,1,'ffbfaa'))
 }
 Object.assign(artwork,{
+  wolf: both(p('M9 50Q5 31 14 6Q29 7 40 27Z','midnight','34364d',4)+
+    p('M15 35L18 15L32 29Z','petal'))+
+    p('M13 36Q26 17 40 22L36 13L53 19L59 11L67 23Q83 27 87 42L96 53L87 55L96 66L86 67Q74 84 50 94Q24 84 14 67L4 66L13 55L4 53Z','midnight','32344c',4)+
+    p('M10 58Q24 43 43 61L50 51L57 61Q76 43 90 58Q80 79 50 92Q20 78 10 58Z','salt')+
+    both(line('M23 37L36 42','d9ecff',5))+petEyes(55,'252434')+
+    p('M41 61Q50 56 59 61L54 67Q50 71 46 67Z','2e2b40')+shine(47,62,2,1),
+  sheep: p('M20 36C8 26 22 10 35 15Q45 0 59 13Q80 7 80 28Q97 33 89 50Q101 67 81 75Q81 94 62 89Q50 103 34 90Q14 93 14 73Q0 64 12 49Q5 39 20 36Z','milk','a86739',3.5)+
+    both(p('M30 35C22 30 4 34 3 47Q2 61 24 53Z','skin','994e33',3.5)+line('M12 46L19 43','e78864',4))+
+    e(50,57,33,28,'skin','b86640',3)+petEyes(53,'923d35')+
+    p('M20 28Q17 14 35 15Q44 2 57 14Q76 9 79 26C85 39 68 41 62 34Q51 45 38 35Q21 41 20 28Z','milk','ad6a3a',3)+
+    line('M47 22C41 32 62 32 56 20','e2c59c',3),
+  cabbage: e(50,50,35,41,'lime','268144',4)+
+    p('M30 46C26 12 75 10 64 40Q61 52 42 44Q34 33 49 30','budgie','61aa30',3.5)+
+    both(p('M49 84Q25 95 13 76Q1 69 10 54Q1 37 21 31Q38 30 46 52L53 77Z','clover','1e8148',3.5)+
+      line('M17 47Q32 55 43 79M29 60L28 48M37 70L21 65','cfff85',4))+
+    p('M23 76Q35 63 52 69Q68 46 88 62Q96 76 72 88Q38 104 23 76Z','lime','258740',3.5)+
+    line('M41 83Q63 83 75 67M62 78L61 70','f7ffa5',4),
   cat: both(p('M10 51Q5 15 15 8Q25 5 44 27Z','apricot','ad552f',4)+
     p('M16 39Q12 25 18 17Q27 20 33 31Z','ff8271'))+
     p('M50 21 C76 21 94 38 94 61 Q94 91 50 91Q6 91 6 61C6 38 24 21 50 21Z','apricot','a94d27',4)+

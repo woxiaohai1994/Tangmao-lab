@@ -1,0 +1,13 @@
+.sg-birthday{--scenery:linear-gradient(135deg,#8edfe6,#abe6cf)}
+.dt-wrap{display:flex;align-items:center;position:absolute;inset:3% 3% 6%;gap:3%;font-size:clamp(14px,4.5cqh,23px)}
+.dt-notes{width:36%;background:#ffffe9;border-radius:3cqh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;gap:3cqh;padding:4cqh 1cqw;color:#1f5357}
+.dt-notes>div{display:flex;align-items:center;white-space:nowrap;font-size:clamp(12px,1.85cqw,18px)}
+.dt-notes .icon{width:1.65em;height:1.65em}
+.dt-notes span{color:#91572e;font-size:.92em}
+.dt-list{flex:1;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3cqh 1.4cqw}
+.sg-board .dt-date{display:flex;flex-direction:column;padding:0;border-radius:2cqh;background:white;font-size:clamp(15px,5.7cqh,29px);box-shadow:0 1cqh #387e86;height:21cqh;color:#17485c;position:relative}
+.dt-date b{width:100%;font-size:.8em;line-height:1.35;background:#dc6b43;color:white;border-radius:2cqh 2cqh 0 0}
+.dt-date.out{opacity:.24}
+.sg-board .dt-date.crossed:after{position:absolute;content:'';width:100%;height:4px;transform:rotate(-35deg);background:#972d29;border-radius:1em}
+.sg-board .dt-date.crossed{background:#ffd9ba}
+.sg-board .dt-date.crossed b{background:#a05430}

@@ -9,8 +9,9 @@ export function atlas(s,night=false){
     const name=open?'岛外':cove?'礁石':p.name
     return button('go:'+k,i(open?'islands':cove?'shell':p.icon)+'<b>'+name+'</b>'+prize,'map-pin at-'+k,'前往'+name)
   }).join('')
+  const games=button('logicHall',i('math')+'益智游戏','seek-elf games-entry')
   const find=night?'':button('seekElf',i('elf')+'找绿树叶','seek-elf')
-  return '<div class="route atlas-top">'+i('map')+'<b>小岛地图</b>'+find+ib('exit','close','收起地图')+'</div>'+markers+'<div class="you">'+i(canGoOut(s.friends[s.active])?s.active:'player')+'</div>'
+  return '<div class="route atlas-top">'+i('map')+'<b>小岛地图</b>'+games+find+ib('exit','close','收起地图')+'</div>'+markers+'<div class="you">'+i(canGoOut(s.friends[s.active])?s.active:'player')+'</div>'
 }
 export function floatingControls(s){
   const plants=Object.entries(treeSites).map(([key,site])=>{

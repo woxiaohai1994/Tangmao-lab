@@ -7,7 +7,7 @@ import {play,say,hush} from './sound.js'
 
 const speech={
   "pairStart": "点两个一样的图案，把它们连起来吧！",
-  "pairRule": "连线不能穿过图案，最多可以拐两个弯。",
+  "pairRule": "沿着空格连过去，只要不穿过图案，就能把它们消除。",
   "pairStuck": "这两个连不上，换一对试试吧！",
   "pairHelp": "看看这两个亮晶晶的图案！",
   "pairShuffle": "换个位置，再试试看！",

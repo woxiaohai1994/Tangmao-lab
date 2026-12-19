@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爪爪岛 · 配音室</title>
+<link rel="icon" href="/paw.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- §2.1 / §3.6 先找句子和试听，再改一条，最后才是角色默认值和发布。
+     沿用家长页 12/16/24 间距、22px 面板，主操作 #126953，选中 #dff2e8。 -->
+<header>
+  <img src="/paw.svg" alt="" width="40">
+  <h1 hidden>角色配音</h1>
+  <div class="title">
+    <nav id="modes" aria-label="工作区">
+      <button id="voiceMode" aria-pressed="true">配音</button>
+      <button id="textMode" aria-pressed="false">台词</button>
+    </nav>
+    <small id="sum"></small>
+  </div>
+  <div class="push"></div>
+  <button id="showLines">全部台词</button>
+  <button id="showFamily">家人音色</button>
+  <button id="showCast">角色配音</button>
+  <button id="account" class="plain" hidden>密钥设置</button>
+  <button id="publish">更新游戏配音</button>
+</header>
+<main>
+  <div id="casting" hidden>
+
+    <div class="split">
+      <section class="roster"><h2>选择角色</h2><div id="people"></div></section>
+      <div id="cards"></div>
+    </div>
+  </div>
+  <div id="lines" class="split">
+    <section class="catalog">
+      <input id="search" placeholder="搜一句话、游戏或角色" type="search" aria-label="搜索台词">
+      <div class="pair">
+        <button class="picker" id="scene"></button>
+        <button class="picker" id="actor"></button>
+      </div>
+      <nav id="filter" aria-label="按配音状态筛选"></nav>
+      <div id="list"></div>
+      <footer>
+        <div class="head"><span id="count"></span><button id="resetFilter" class="plain">清除筛选</button></div>
+        <div class="head bulk">
+          <button id="batch">一键配音</button>
+          <button id="approve">批量选用</button>
+        </div>
+      </footer>
+    </section>
+    <section class="editor" id="editor" hidden>
+      <button id="back" class="plain">‹ 返回列表</button>
+      <div class="who">
+        <span id="avatar"></span>
+        <div><h2 id="speaker"></h2><small id="group"></small></div>
+      </div>
+      <div id="scriptPanel" class="panel" hidden>
+        <div class="original"><small>游戏原句</small><p id="source"></p></div>
+        <div class="head"><label for="text" id="textTitle">修改台词</label><small id="length"></small></div>
+        <textarea id="text" maxlength="500" rows="3" placeholder="写下角色在这里要说的话"></textarea>
+        <small id="textHelp"></small>
+        <div class="head wrap">
+          <button id="remove" class="plain">删除这句台词</button>
+          <div class="push"></div>
+          <button id="cancelText" hidden>取消</button>
+          <button id="saveText" class="action">保存台词</button>
+        </div>
+        <div class="alternatives">
+          <div class="head"><h3>同一情境的台词</h3><button id="addText">＋ 新增台词</button></div>
+          <small>多句台词配好音并选用后，更新游戏配音，角色就会随机说其中一句。</small>
+          <div id="related"></div>
+        </div>
+      </div>
+      <div id="voicePanel" class="panel">
+        <div id="originalTake" class="take" hidden>
+          <strong id="oldTitle"></strong>
+          <p id="oldText"></p>
+          <div class="head wrap">
+            <button id="oldPlay" class="listen" aria-pressed="false">听原版</button>
+            <button id="keep">保留原版</button>
+          </div>
+        </div>
+        <div class="take">
+          <strong id="newTitle" hidden>新版草稿</strong>
+          <p id="spoken"></p>
+          <div class="head wrap">
+            <button id="play" class="listen action" aria-pressed="false">试听</button>
+            <button id="generate" class="action">生成并试听</button>
+            <button id="use">选用这版</button>
+            <button id="clear">解除任务锁定</button>
+          </div>
+          <small id="hint"></small>
+        </div>
+        <details id="history" hidden>
+          <summary id="historyTitle"></summary>
+          <div id="versions" class="stack"></div>
+        </details>
+        <details id="edit">
+          <summary>调整这句的声音</summary>
+          <div class="stack">
+            <div class="pair">
+              <div><label for="engine">配音模型</label><button class="picker" id="engine"></button></div>
+              <div><label for="language">语言或方言</label><button class="picker" id="language"></button></div>
+            </div>
+            <small id="languageTip"></small>
+            <div class="pair">
+              <div><label for="voice">音色</label><button class="picker" id="voice"></button></div>
+              <div><label for="emotion">情绪</label><button class="picker" id="emotion"></button></div>
+            </div>
+            <details>
+              <summary>语速、音调和说话角色</summary>
+              <div class="params">
+                <label>语速<input id="speed" type="number" min=".5" max="2" step=".01" required></label>
+                <label>音调<input id="pitch" type="number" min="-12" max="12" step="1" required></label>
+                <div><label for="role">说话角色</label><button class="picker" id="role"></button></div>
+              </div>
+            </details>
+            <button id="follow">恢复角色默认声音</button>
+          </div>
+        </details>
+        <div id="changes" class="head wrap" hidden><small id="saved"></small><button id="undo">取消</button><button class="action" id="save">生成并试听</button></div>
+      </div>
+    </section>
+    <section id="empty" hidden><h2>没找到符合条件的台词</h2><p>试试其他关键词，或清除筛选。</p></section>
+  </div>
+</main>
+<dialog id="family" aria-labelledby="familyTitle">
+  <div class="head"><h2 id="familyTitle">家人音色</h2><button id="familyClose" aria-label="关闭">✕</button></div>
+  <p>录一段话，就能让角色用家人的声音说新台词。每句的情绪可以单独调。</p>
+  <div id="familyList" class="stack"></div>
+  <div id="familyResult" role="status" hidden></div>
+  <label>复刻模型<button class="picker" id="cloneModel"></button></label>
+  <small id="cloneNote"></small>
+  <button class="action" id="newFamily">开始录制</button>
+</dialog>
+<dialog id="mic" aria-labelledby="micTitle">
+  <h2 id="micTitle">亲自录一句</h2>
+  <label id="nameBox" hidden>音色名称<input id="familyName" placeholder="例如妈妈、爷爷" maxlength="16" autocomplete="off"></label>
+  <p id="micLine"></p>
+  <div id="phoneBox" hidden>
+    <img id="phoneQR" alt="用手机或 iPad 扫码录音">
+    <small>连同一 Wi-Fi 后扫码，5 分钟内有效。录好后回到电脑试听。</small>
+    <details id="phoneTrust"><summary>设备连接说明</summary><small id="phoneHelp"></small></details>
+  </div>
+  <p id="micStatus" role="status"></p>
+  <audio id="micAudio" controls hidden></audio>
+  <small id="micNotice"></small>
+  <div class="head wrap">
+    <button id="micCancel" class="plain">取消</button><div class="push"></div>
+    <button id="phoneStart" hidden>手机或 iPad 录音</button>
+    <button id="micStart">开始录音</button>
+    <button id="micStop" class="action" hidden>停止录音</button>
+    <button id="micAccept" class="action" hidden>用作草稿</button>
+  </div>
+</dialog>
+<dialog id="chooser" aria-labelledby="chooseTitle">
+  <div class="head"><h2 id="chooseTitle"></h2><button id="dismiss" aria-label="关闭选择">✕</button></div>
+  <small id="sampleNote" role="status" hidden></small>
+  <div id="voiceGroups" role="group" aria-label="筛选音色" hidden></div>
+  <div id="options"></div>
+</dialog>
+<button id="stop" hidden>停止后续生成</button>
+<div role="status" id="message" hidden></div>
+<dialog id="settings">
+  <h2>配音服务</h2>
+  <label>服务商<button class="picker" id="provider"></button></label>
+  <label id="workspaceBox" hidden>业务空间 ID（北京）<input id="workspace" maxlength="80" placeholder="使用原版百炼地址可留空"></label>
+  <small id="volcHelp" hidden>请在密钥所属项目开通语音合成 2.0 或 3.0。<a href="https://console.volcengine.com/speech/new/overview?projectName=default" target="_blank" rel="noopener noreferrer">开通管理 ↗</a> · <a href="https://console.volcengine.com/speech/new/setting/apikeys?projectName=default" target="_blank" rel="noopener noreferrer">获取语音密钥 ↗</a></small>
+  <p id="estimate"></p>
+  <p id="keyStatus"></p>
+  <label><span id="keyLabel">API Key</span><input type="password" spellcheck="false" autocomplete="off" id="key" maxlength="512"></label>
+  <p><small>生成时会把台词发送给所选服务商，请勿填写孩子的个人信息。</small></p>
+  <p id="keyError" role="alert" hidden></p>
+  <div class="head wrap"><button id="forget" class="plain">移除密钥</button><div class="push"></div><button id="cancelKey">取消</button><button id="done" class="action">保存</button></div>
+</dialog>
+<dialog id="confirm">
+  <h2 id="promptTitle"></h2><p id="details"></p>
+  <div class="head"><button id="no">取消</button><button id="yes" class="action">确定</button></div>
+</dialog>
+<audio id="player" hidden></audio>
+<script type="module" src="/app.js"></script>
+</body></html>

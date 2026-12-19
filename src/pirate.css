@@ -1,0 +1,33 @@
+.lg-pirates{--sky:#f5a66c;--far:#35bfc0;--hill:#ffbf49}
+.sg-pirates{--scenery:radial-gradient(ellipse at 10% 28%,#fffdeb 0 6%,transparent 6.3%),radial-gradient(ellipse at 86% 35%,#fffdeb 0 9%,transparent 9.3%),linear-gradient(#82dbff,#fff5ab 49%,#3dceda 49%,#0c909e)}
+.pi-deck{position:absolute;inset:48% -2% 0;transform:skewY(-1deg);background:repeating-linear-gradient(#e9a353 0 2%,#f8bc71 4% 22%,#c47543 23% 25%);box-shadow:0 -1cqh #ffd787,0 -2.5cqh #b2603e}
+.pi-flag{position:absolute;left:50%;transform:translateX(-50%);top:0;display:flex;align-items:center;gap:.5em;padding:.15em 1.6em;background:#166c7c;color:white;border-radius:3cqh;font-size:clamp(13px,4.7cqh,24px);box-shadow:inset 0 -.6cqh #07596b}
+.pi-flag .icon:first-child{width:1.9em;height:1.9em}
+.pi-row{display:flex;justify-content:center;position:absolute;inset:16% 1% 3%;gap:min(1cqw,2cqh);--w:min(calc(96cqw / var(--n) - 1cqw),32cqh)}
+.pi-person{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#fff9e2,#ffe8b9);box-shadow:0 .9cqh #c37e44;border-radius:3cqh;width:var(--w);gap:1cqh;padding-bottom:1.3cqh}
+.pi-person.captain{background:#d4fff3;box-shadow:0 .9cqh #258a7d}
+.pi-head{position:relative;display:grid;place-items:center}
+.pi-head>.icon{width:min(23cqh,var(--w)*.88);height:22cqh}
+.pi-head b{position:absolute;display:grid;place-items:center;right:-3%;bottom:0;background:white;border-radius:50%;width:9cqh;height:9cqh}
+.pi-head b .icon{width:85%;height:85%}
+.pi-person strong,.pi-person small{display:flex;align-items:center;justify-content:center;gap:.12em;line-height:1.1;font-size:clamp(15px,7cqh,34px);color:#7a401c}
+.pi-person .icon:is(strong *,small *){width:1em;height:1em}
+.pi-person small{width:95%;padding:.25em 0;color:#824d2d;background:#c38a5130;border-radius:3cqh;font-size:clamp(12px,4.8cqh,21px)}
+.pi-person>span{color:#086d65;font-size:clamp(15px,6cqh,26px)}
+.pi-person button{width:83%;height:clamp(26px,10.8cqh,52px);border-radius:2cqh;background:#1da890;font-size:clamp(19px,7cqh,30px);line-height:1;color:white;box-shadow:0 .65cqh #118063}
+.pi-person button:last-of-type{background:#ef9650;box-shadow:0 .65cqh #c57035}
+.pi-person button:disabled{opacity:.42}
+.pi-person.captain strong{margin-bottom:6cqh}
+@container (max-height:270px){
+  .pi-row{inset:15% 1% 3%}
+  .pi-head>.icon{height:17cqh}
+  .pi-person{gap:.95cqh}
+  .pi-person small{padding:.08em 0}
+  .pi-person.captain strong{margin-bottom:4cqh}
+  .pi-flag{padding:0 1em}
+  .pi-flag .icon:first-child{height:1.55em}
+}
+.pi-person:has(small){padding-bottom:10cqh}
+.pi-person small{position:absolute;bottom:1cqh}
+.pi-person.captain:has(small) strong{margin-bottom:0}
+.pi-deck{bottom:-5%}

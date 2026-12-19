@@ -18,7 +18,7 @@ function checkPath(b,a,c,path) {
   const point=i=>[i%b.cols,Math.floor(i/b.cols)]
   assert.deepEqual(path[0],point(a))
   assert.deepEqual(path.at(-1),point(c))
-  assert.ok(path.length>=2 && path.length<=4)
+  assert.ok(path.length>=2)
   let previous
   for (let j=1; j<path.length; j++) {
     const [x,y]=path[j-1], [u,v]=path[j]
@@ -37,7 +37,7 @@ function checkPath(b,a,c,path) {
   }
 }
 
-test('straight lines, open corners and two-turn paths inside the grid',()=>{
+test('straight lines, open corners and paths with several bends inside the grid',()=>{
   assert.deepEqual(linkPath(board('a..a'),0,3),[[0,0],[3,0]])
   assert.deepEqual(linkPath(board('a','.','a'),0,2),[[0,0],[0,2]])
   assert.deepEqual(linkPath(board('ax','.a'),0,3),[[0,0],[0,1],[1,1]])
@@ -46,6 +46,11 @@ test('straight lines, open corners and two-turn paths inside the grid',()=>{
   assert.equal(path.length,4)
   checkPath(b,0,11,path)
   for (const [x,y] of path) assert.ok(x>=0 && x<b.cols && y>=0 && y<b.rows)
+  const winding=board('.###','xxd.','dxx.','.xx.')
+  const long=linkPath(winding,6,8)
+  assert.ok(long && long.length>=5,'a route with three bends should be allowed')
+  assert.equal(long.length-2,3)
+  checkPath(winding,6,8,long)
 })
 
 test('the path can run outside any of the four edges',()=>{
@@ -61,10 +66,12 @@ test('the path can run outside any of the four edges',()=>{
   }
 })
 
-test('blocked, mismatched, empty and invalid selections leave the board alone',()=>{
-  const b=board('ab.','ba.')
+test('walled-in, mismatched, empty and invalid selections leave the board alone',()=>{
+  const b={cols:5,rows:5,tiles:Array.from({length:25},(_,j)=>'tile'+j)}
+  b.tiles[6]=b.tiles[18]='dog'
   const before=structuredClone(b)
-  for (const [a,c] of [[0,4],[1,3],[0,1],[0,0],[2,5],[2,1],[-1,0],[0,6],[.5,4],['0',4]]) {
+  // (1,1) and (3,3) are walled in on all four sides, so no open route exists.
+  for (const [a,c] of [[6,18],[0,4],[6,7],[6,6],[-1,0],[0,25],[.5,4],['0',4]]) {
     assert.equal(linkPath(b,a,c),null)
     assert.equal(removePair(b,a,c),null)
     assert.deepEqual(b,before)
@@ -86,35 +93,34 @@ test('a successful selection clears exactly two cells and cannot be reused',()=>
   assert.equal(isStuck(b),false)
 })
 
-// Independent oracle: walk the padded grid one step at a time. Track facing
-// as well as position because the next step might use up the last turn.
-function fewestTurns(b,a,c) {
-  const directions=[[0,1],[1,0],[0,-1],[-1,0]]
-  const queue=[[a%b.cols,Math.floor(a/b.cols),-1,0]]
-  const best=new Map()
-  let result=Infinity
-  for (let head=0; head<queue.length; head++) {
-    const [x,y,dir,used]=queue[head]
-    for(let d=0;d<4;d++) {
-      const turns=used+Number(dir!==-1 && dir!==d)
-      if(turns>2 || turns>=result)continue
-      const u=x+directions[d][0], v=y+directions[d][1]
-      if (u< -1 || v< -1 || u>b.cols || v>b.rows)continue
-      if(u>=0 && v>=0 && u<b.cols && v<b.rows) {
-        const index=v*b.cols+u
-        if(index===c){result=turns;continue}
-        if(b.tiles[index]!=null)continue
-      }
-      const key=((v+1)*(b.cols+2)+u+1)*4+d
-      if(best.get(key)<=turns)continue
-      best.set(key,turns)
-      queue.push([u,v,d,turns])
+// Independent oracle: flood through the padded grid without counting turns.
+function openRoute(b,a,c) {
+  const width=b.cols+2, height=b.rows+2
+  const key=(x,y)=>(y+1)*width+(x+1)
+  const start=key(a%b.cols,Math.floor(a/b.cols))
+  const goal=key(c%b.cols,Math.floor(c/b.cols))
+  const seen=new Uint8Array(width*height)
+  const queue=[start]
+  seen[start]=1
+  for(let head=0; head<queue.length; head++) {
+    const at=queue[head]
+    if(at===goal) return true
+    const x=at%width-1, y=Math.floor(at/width)-1
+    for(const [dx,dy] of [[0,1],[1,0],[0,-1],[-1,0]]) {
+      const u=x+dx, v=y+dy
+      if(u<-1 || v<-1 || u>b.cols || v>b.rows) continue
+      const next=key(u,v)
+      if(seen[next]) continue
+      if(next!==goal && u>=0 && v>=0 && u<b.cols && v<b.rows && b.tiles[v*b.cols+u]!=null) continue
+      seen[next]=1
+      queue.push(next)
     }
   }
-  return result
+  return false
 }
 
-test('all 4,608 three-by-three cases agree with an independent grid search',()=>{
+test('all 4,608 three-by-three cases agree with an independent reachability search',()=>{
+  let winding=0
   for(let a=0;a<9;a++)for(let c=a+1;c<9;c++)for(let mask=0;mask<128;mask++){
     const b=board('...','...','...')
     let bit=0
@@ -123,9 +129,13 @@ test('all 4,608 three-by-three cases agree with an independent grid search',()=>
       else if(mask&(1<<bit++))b.tiles[j]='duck'
     }
     const path=linkPath(b,a,c)
-    assert.equal(path?path.length-2:Infinity,fewestTurns(b,a,c))
-    if(path)checkPath(b,a,c,path)
+    assert.equal(Boolean(path),openRoute(b,a,c))
+    if(path){
+      if(path.length-2>2)winding++
+      checkPath(b,a,c,path)
+    }
   }
+  assert.ok(winding>0,'routes with more than two bends should be accepted')
 })
 
 function solve(b) {
@@ -177,7 +187,7 @@ test('thirty levels grow from 30 to 108 tiles with only one pair of each picture
   for(const invalid of [0,31,1.5,NaN]) assert.throws(()=>createBoard(invalid),RangeError)
 })
 
-test('later stages steer matches away from adjacent cells and require more turns',()=>{
+test('later stages steer matches away from adjacent cells and favour winding routes',()=>{
   let early=0,late=0
   for(const {level,kinds} of linkLevels){
     for(let i=0;i<4;i++){
@@ -255,17 +265,15 @@ test('generated and reshuffled boards can be cleared completely, even with fixed
   }
 })
 
-test('stuck saves may be restored and shuffled without filling holes or changing inventory',()=>{
+test('partial saves with holes shuffle without filling gaps or changing inventory',()=>{
   const b={level:1,cols:6,rows:5,tiles:Array(30).fill(null)}
   b.tiles[0]=b.tiles[7]='dog'
   b.tiles[1]=b.tiles[6]='duck'
   assert.ok(validBoard(b))
-  assert.ok(isStuck(b))
   const shuffled=shuffleBoard(b,seeded(5))
   assert.ok(validBoard(shuffled))
   assert.deepEqual(shuffled.tiles.map(Boolean),b.tiles.map(Boolean))
   assert.deepEqual([...shuffled.tiles].sort(),[...b.tiles].sort())
-  assert.ok(isStuck(b))
   solve(shuffled)
   assert.equal(validBoard(shuffled),false)
 })

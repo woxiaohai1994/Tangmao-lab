@@ -1,0 +1,23 @@
+.sg-hexagon,.sg-drop,.sg-mills{--scenery:linear-gradient(160deg,#fff1b8,#f0bb82)}
+.sg-board .team-1{color:#08659e}
+.sg-board .team-2{color:#c34013}
+.sg-board .recent{text-decoration:underline;text-underline-offset:1px}
+.drop-board{--size:min(calc(78cqh / var(--h)),calc(92cqw / var(--w)),25cqh);background:#1a5a75;display:flex;border-radius:1.8cqh;padding:1.5cqh}
+.drop-board>*{display:flex;flex-direction:column;align-items:center;justify-content:space-around;width:max(44px,var(--size)*1.3);height:calc(var(--h) * var(--size))}
+.sg-board .drop-board button{padding:0;border-radius:8px;background:#227495;box-shadow:inset 0 0 0 1px #12577e}
+.drop-board b{width:calc(.88 * var(--size));height:calc(.88 * var(--size));border-radius:50%;display:grid;place-content:center;background:#fff8df;font-size:calc(var(--size)*.84);line-height:1}
+.drop-board .recent{background:#ffcf6d;text-decoration:none}
+.hex-board{font-size:min(calc(76cqh / (var(--n)*.86 + .3)),calc(91cqw / (1.5 * var(--n))),25cqh);position:relative;width:calc((1.5 * var(--n) - .5)*1em);height:calc((.86 * var(--n) + .3)*1em)}
+.hex-board:before{content:"";position:absolute;inset:-.08em calc(16.66% - .4em);transform:skewX(30deg);border:.12em solid #106494;border-block-color:#d45021}
+.hex-slot{position:absolute;width:1em;height:1.15em}
+.sg-board .hex-slot button{font-size:.82em;line-height:1;font-weight:900;width:100%;height:100%;padding:0;clip-path:polygon(50% 2%,98% 25%,98% 75%,50% 98%,2% 75%,2% 25%);background:#fff9dc;opacity:1}
+.hex-slot.target{filter:drop-shadow(0 0 3px #943210)}
+.sg-board .target button{background:#ffdc2a}
+.mills-board{position:relative;height:85%;width:min(79cqw,134cqh);--size:min(12cqh,11cqw)}
+.mills-board.expanded{height:72%;--size:min(19cqh,11cqw)}
+.mills-board svg{position:absolute;inset:0;height:100%;width:100%;overflow:visible}
+.mills-board line{stroke:#865223;stroke-width:clamp(2px,1.2cqh,5px);vector-effect:non-scaling-stroke}
+.mills-board>div{position:absolute;transform:translate(-50%,-50%);width:max(var(--size),44px);height:var(--size)}
+.sg-board .mills-board button{width:100%;height:100%;border-radius:50%;padding:0;font-weight:900;font-size:calc(.9 * var(--size));line-height:1;background:radial-gradient(circle closest-side,#fff8dc 88%,#925c2e 90% 97%,transparent 100%)}
+.sg-board .mills-board .selected{background:#ffc763;outline:2px solid #933516}
+.sg-board .mills-board .recent{background:#ffd398;text-decoration:none}

@@ -1,0 +1,18 @@
+.sg-hatLine{--scenery:linear-gradient(#95e4ff,#fff6ce 65%,#a4df8b 65%)}
+.ht-wrap,.ht-line,.ht-buttons,.ht-child{display:flex;align-items:center;justify-content:center}
+.ht-wrap{height:100%;flex-direction:column;color:#15536a;justify-content:space-evenly;font-size:clamp(14px,4.4cqh,22px)}
+.ht-line{width:99%;height:53%;gap:.55cqw}
+.ht-child{flex-direction:column;width:min(calc(94cqw / var(--n)),25cqh);height:100%;border-radius:2.6cqh;gap:.8cqh}
+.ht-child .icon{height:43%;width:90%}
+.ht-child.current{background:#fffbee;outline:3px solid #f59223}
+.ht-child small{font-size:clamp(12px,3.8cqh,18px)}
+.ht-child b,.ht-hat{height:29%;position:relative;display:flex;align-items:center;justify-content:center}
+.ht-child b{font-size:1.1em;line-height:1.1;color:#ae480c}
+.ht-child.said b{background:#08766a;color:white;min-width:65%;border-radius:1em}
+.ht-hat{border-radius:50% 50% 0 0;background:white;border:2px solid #283c57;aspect-ratio:1.25;max-width:72%}
+.ht-hat:before{content:'';position:absolute;bottom:-10%;left:-22%;width:144%;height:23%;border-radius:1em;background:#354861}
+.ht-hat.black{background:#182539}
+.ht-buttons{gap:2cqw;width:100%}
+.sg-board .ht-buttons button{min-width:20%;max-width:31%;padding:0 1.5cqw;height:clamp(38px,19cqh,64px);background:#ffdc81;box-shadow:0 3px #be773e;color:#724215;font-size:inherit;border-radius:2cqh}
+.sg-board .ht-buttons .white{background:white;color:#164563;box-shadow:0 3px #709caa}
+.sg-board .ht-buttons .black{background:#202c48;color:white;box-shadow:0 3px #131b2a}

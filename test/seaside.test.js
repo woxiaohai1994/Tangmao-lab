@@ -4,7 +4,7 @@ import {
   newGame, validate, clearPool, digClam, holes, clamGoal, answer, question,
   adopt, dailyStatus, today, garden, ingredients, names, feed, login, poolHint, poolHintPrice, penguinHint
 } from '../src/game.js'
-import {createBoard, removePair, findPair, isCleared, isStuck, shuffleBoard} from '../src/link.js'
+import {createBoard, removePair, findPair, isCleared, shuffleBoard} from '../src/link.js'
 import {clamSpots} from '../src/beach.js'
 import {walkable, region, places, pathTo} from '../src/journey.js'
 import {shore, floorAt, coastLimit} from '../src/terrain.js'
@@ -137,7 +137,7 @@ test('pool and beach can both resume mid-action after saving',()=>{
   assert.deepEqual(reload(restored),restored)
 })
 
-function blockedBoard(){
+function partialBoard(){
   const board=createBoard(1,first)
   const [a,b]=new Set(board.tiles)
   board.tiles.fill(null)
@@ -146,21 +146,26 @@ function blockedBoard(){
   return board
 }
 
-test('a blocked but valid saved board can be shuffled before finishing',()=>{
+function invalidBoard(){
+  const board=partialBoard()
+  board.tiles[board.cols+1]=null
+  return board
+}
+
+test('a partial saved board with holes can be shuffled before finishing',()=>{
   let s=newGame()
-  s.pool.board=blockedBoard()
+  s.pool.board=partialBoard()
   s=reload(s)
-  assert.ok(isStuck(s.pool.board))
+  assert.ok(findPair(s.pool.board))
   s.pool.board=shuffleBoard(s.pool.board,first)
   assert.ok(clearPool(s,finish(s.pool.board)))
   assert.equal(s.pool.cleared,1)
 })
 
-test('invalid, finished and stuck boards never spend a free or a paid hint',()=>{
+test('invalid and finished boards never spend a free or a paid hint',()=>{
   const s=newGame()
-  const blocked=blockedBoard()
   const board=createBoard(1,first)
-  const junk=[null,{},blocked,finish(createBoard(1)),{...board,settled:true},{...board,tiles:[]}]
+  const junk=[null,{},invalidBoard(),finish(createBoard(1)),{...board,settled:true},{...board,tiles:[]}]
   for (const bad of junk) unchanged(s,()=>poolHint(s,bad))
   assert.ok(dailyStatus(s).freeHint)
   assert.deepEqual(poolHint(s,board),{kind:'hint',pair:findPair(board),coins:0})
@@ -195,11 +200,11 @@ test('the penguin gives one extra hint per board, separate from daily and paid h
   assert.deepEqual(reload(s),s)
 })
 
-test('blocked, stale and locked boards cannot spend the penguin’s fullness',()=>{
+test('invalid, stale and locked boards cannot spend the penguin’s fullness',()=>{
   const s=newGame()
   s.coins=90
   assert.ok(adopt(s,'penguin'))
-  for(const invalid of [null,{},blockedBoard(),finish(createBoard(1)),createBoard(2)]){
+  for(const invalid of [null,{},invalidBoard(),finish(createBoard(1)),createBoard(2)]){
     unchanged(s,()=>penguinHint(s,invalid))
   }
   const board=s.pool.board=createBoard(1)

@@ -1,0 +1,12 @@
+.sg-chase{--scenery:radial-gradient(ellipse at 10% 20%,#ddffab,transparent 55%),repeating-linear-gradient(125deg,#92d88e 0 4cqw,#88d68a 4cqw 8cqw)}
+.ch-field,.ch-field>svg{position:absolute;inset:0;width:100%;height:100%}
+.ch-field polyline{fill:none;stroke-linejoin:round;stroke-width:clamp(12px,5cqh,25px);stroke:#bd8b52;vector-effect:non-scaling-stroke}
+.ch-field g+g polyline{stroke:#ffe3a7;stroke-width:clamp(8px,4cqh,21px)}
+.ch-field>div{position:absolute;translate:-50% -50%}
+.sg-board .ch-stop{position:relative;display:flex;align-items:center;justify-content:center;background:#fff4cf;color:#84411a;border:2px solid #af7744;box-shadow:0 2px #9c663c;width:min(9cqw,18cqh);height:min(9cqw,18cqh);border-radius:50%;padding:0;font-size:clamp(14px,4.8cqh,24px)}
+.sg-board .ch-stop.actor{width:min(10cqw,23cqh);height:min(10cqw,23cqh);background:white}
+.ch-stop .icon{width:97%;height:97%}
+.ch-stop.actor b,.ch-stop small{position:absolute;right:-15%;bottom:-8%;border-radius:50%;background:#fff5d3;min-width:1.4em;line-height:1.35;font-size:clamp(12px,4cqh,20px)}
+.ch-stop small{top:-12%;left:-12%;bottom:auto;right:auto;background:#057766;color:white}
+.sg-board .ch-stop.reserve{border:3px solid #057766}
+.sg-board .ch-stop:disabled{opacity:1}

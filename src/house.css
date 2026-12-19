@@ -1,0 +1,19 @@
+.sg-village{--scenery:radial-gradient(ellipse at 15% 105%,#aae27b 0 38%,transparent 38.5%),linear-gradient(#8cdfff,#ffefb6 60%,#93d47d 60%)}
+.hm-town,.hm-cards,.hm-clues>div{display:flex;align-items:center}
+.hm-town{position:absolute;inset:3% 2% 6%;gap:3%;font-size:clamp(13px,4.2cqh,21px)}
+.hm-cards{flex:1;min-width:0;height:100%;justify-content:space-evenly;gap:.75cqw}
+.hm-home{display:flex;flex-direction:column;align-items:center;flex:1;height:100%;max-width:19cqw;background:#e8a456;box-shadow:0 1cqh #a25629;border-radius:2cqh;gap:1cqh;padding:0 .5cqw 1.5cqh}
+.hm-home>b{background:#bf5539;color:white;width:116%;min-height:17%;clip-path:polygon(0 100%,0 76%,50% 0,100% 76%,100% 100%);display:grid;place-items:end center;padding-top:2cqh}
+.hm-home:nth-child(even)>b{background:#127a86}
+.sg-board .hm-card{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;width:100%;padding:0;box-shadow:0 .75cqh #b37939;background:#fffbe1;min-height:0;border-radius:2cqh;font-size:inherit}
+.hm-card .icon{width:94%;height:70%;min-height:0}
+.sg-board .hm-card.picked{background:#a5ffe9;outline:3px solid #078571}
+.hm-clues{width:32%;background:#fffcf1ec;border-radius:3cqh;padding:1.4cqh .8cqw;max-height:100%;overflow:auto}
+.hm-clues>div{gap:.4em;line-height:1.5}
+.hm-clues .icon,.hm-clues b{width:1.1em;text-align:center;flex:none;height:1.1em;line-height:1}
+@container (max-width:560px){
+ .hm-clues{width:35%}
+ .hm-clues>div{line-height:1.42}
+ .hm-home{padding-inline:.35cqw}
+ .hm-town{inset-inline:1%}
+}

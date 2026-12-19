@@ -1,0 +1,33 @@
+.lg-harborSlide{--hill:#db9250;--far:#319dc4;--sky:#72c9ed}
+.lg-solitaire{--hill:#6296c7;--sky:#97e8dc;--far:#8a91ec}
+.sg-harborSlide{--scenery:repeating-linear-gradient(0deg,#1892b8 0 1cqh,#72e5ee33 2cqh 3cqh,#36b6c8 4cqh 13cqh),#2cb4c9}
+.sg-solitaire{--scenery:radial-gradient(ellipse at 78% 18%,#9ae4f4,#8bb0e2 36%,#6466a2)}
+:is(.sg-harborSlide,.sg-solitaire) .sg-board{inset:0;display:grid;place-items:center}
+:is(.sg-harborSlide,.sg-solitaire) .sg-talk{left:2%;width:min(20cqw,215px);top:50%;transform:translateY(-50%);font-size:clamp(14px,4.2cqh,22px);line-height:1.4;padding:2.6cqh 1.35cqw}
+.bd-frame{display:grid;grid-template:repeat(var(--n),1fr) / repeat(var(--n),1fr);position:relative;width:min(93cqh,51cqw);aspect-ratio:1;box-shadow:0 0 0 1cqh #ffffffba,0 1.7cqh #77442855;border-radius:2cqh}
+.bd-frame>div{min-height:0;min-width:0;display:grid;place-items:center}
+.hb-sea{background-color:#0c7395;background-image:linear-gradient(#99f5ff66 1px,transparent 1px),linear-gradient(90deg,#99f5ff66 1px,transparent 1px);background-size:calc(100% / var(--n)) calc(100% / var(--n));box-shadow:0 0 0 .8cqh #ffe39e,0 0 0 1.9cqh #995132}
+.hb-exit{position:absolute;left:100%;transform:translateY(-50%);width:13cqh;height:calc(90% / var(--n));border-radius:0 1em 1em 0;background:#fff1a3;font-size:clamp(19px,8cqh,44px);color:#ec4939;display:grid;place-items:center}
+.hb-boat{--paint:#ff6947;width:97%;height:90%;position:relative;border-radius:25% 44% 44% 25% / 40% 55% 55% 40%;background:linear-gradient(#fff4,transparent 52%,#0002),var(--paint);border:clamp(1px,.65cqh,4px) solid #fff8c6;box-shadow:0 .7cqh #1847668c;color:#35455c;line-height:1;font-size:clamp(12px,4cqh,23px)}
+.hb-boat.tall{height:97%;width:90%;border-radius:50% 50% 36% 36% / 23% 23% 18% 18%}
+.hb-boat b{position:absolute;display:grid;place-items:center;background:#fffceb;width:1.42em;height:1.42em;border-radius:50%;box-shadow:0 .55cqh #502e2244}
+.hb-boat span{height:56%;width:65%;border-block:1px solid #0003;border-radius:40%}
+.hb-boat.tall span{border-inline:1px solid #0003;border-block:none;height:66%;width:55%}
+.hb-boat.paint0{background:#f64437;border-color:#ffdb64}
+.hb-boat.paint1{--paint:#59d49d}
+.hb-boat.paint2{--paint:#ffbe40}
+.hb-boat.paint3{--paint:#58cdff}
+.hb-boat.paint4{--paint:#ba99f6}
+.hb-boat.paint5{--paint:#ff99b2}
+.hb-boat.chosen{border-color:#fff;box-shadow:0 0 0 .8cqh #fff472;z-index:1}
+.hb-arrow{width:92%;height:92%;color:#155672;background:#fff5a3;border-radius:50%;font-size:clamp(18px,6cqh,32px)}
+.sl-board{background:#246b84;box-shadow:0 0 0 1cqh #54adba,0 0 0 1.8cqh #a9f8ec,0 2.6cqh #354474}
+.sl-cup{width:88%;height:88%;border-radius:50%;background:#164969;box-shadow:inset 0 .8cqh 1cqh #0d316e,0 .55cqh #66b2c2}
+.sl-cup span{display:block;width:93%;height:93%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 5%,#fffff7 10%,#ceefff 35%,#9acce4 50%,#fff3fa 69%,#b69ad1 86%);box-shadow:0 .55cqh #102a53}
+.sl-cup .icon{width:75%;height:75%}
+.sl-cup.chosen span{background:radial-gradient(circle at 25% 30%,#fff6ad,#ffbe49 50%,#ed7716)}
+.sl-cup.center{outline:.6cqh solid #ffcf4b}
+.sl-cup.center.marked{outline-color:white}
+@media(max-aspect-ratio:3/2){
+  :is(.sg-harborSlide,.sg-solitaire) .sg-talk{font-size:clamp(14px,2vw,20px)}
+}

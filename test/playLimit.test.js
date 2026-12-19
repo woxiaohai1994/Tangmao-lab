@@ -76,7 +76,7 @@ test('a delayed update stops at the limit, raising or cutting minutes never refu
   assert.equal(c.events.at(-1).locked,true)
 })
 
-test('120-minute maximum is enforced without any parent setup, even after a reload',()=>{
+test('the 120-minute default applies without parent setup, even after a reload',()=>{
   const d=device(),c=d.tab()
   c.start()
   d.advance(121*min)
@@ -85,6 +85,25 @@ test('120-minute maximum is enforced without any parent setup, even after a relo
   })
   c.dispose()
   assert.equal(d.tab().start().locked,true)
+})
+
+test('parents can extend a spent default up to eight hours and keep the same usage after reload',async()=>{
+  const d=device(),c=d.tab()
+  c.start()
+  d.advance(120*min)
+  assert.equal(c.snapshot().locked,true)
+  assert.ok((await c.configure({pin,limit:121})).ok)
+  assert.equal(c.snapshot().remainingMs,min)
+  assert.ok((await c.configure({pin,limit:480})).ok)
+  assert.equal((await c.configure({pin,limit:481})).ok,false)
+  c.dispose()
+  const reopened=d.tab()
+  assert.equal(reopened.start().remainingMs,360*min)
+  d.advance(360*min-1)
+  assert.equal(reopened.snapshot().remainingMs,1)
+  d.advance(1)
+  assert.equal(reopened.snapshot().locked,true)
+  assert.equal(reopened.snapshot().usedMs,480*min)
 })
 
 test('tick schedules the last partial second and notifies at expiry',t=>{
@@ -177,7 +196,7 @@ test('PIN setup, authenticated changes and recovery from ordinary HTTP use the s
   for(const bad of [1,'abcde','1 234','000','1234567','1234\n','']){
     assert.equal((await normal.configure({pin:bad,limit:12})).ok,false)
   }
-  for(const bad of [null,121,-1,0.1,'0',true,undefined]){
+  for(const bad of [null,481,-1,0.1,'0',true,undefined]){
     assert.equal((await normal.configure({pin,limit:bad})).ok,false)
   }
   assert.deepEqual(await http.configure({pin,limit:5}),{ok:true})

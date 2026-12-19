@@ -1,0 +1,16 @@
+.sg-bias,.sg-doors{--scenery:linear-gradient(155deg,#90d8ec,#fff1c1)}
+.chance-wrap{height:97%;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;color:#243f51;font-size:clamp(15px,6cqh,26px)}
+.chance-wrap>div{display:flex;align-items:center;justify-content:center;gap:1cqw}
+.chance-wrap .icon{width:11cqh;height:11cqh}
+.sg-board .chance-wrap button{padding:0;background:#fff9e2;border-radius:11px;color:#512e14;font-size:inherit;min-height:0;min-width:12cqw;height:18cqh;box-shadow:0 3px #b17c43}
+.chance-word{display:flex;align-items:center;background:#fff9e2;border-radius:6px;padding:.4cqh .8cqw;gap:.15cqw;white-space:nowrap}
+.chance-word b{color:#ae342d;font-size:min(3.9cqw,8cqh);line-height:1}
+.chance-word b.tail{color:#1767a1}
+.chance-wrap .chance-set button{display:flex;flex-direction:column;justify-content:center;align-items:center;width:27cqw;height:33cqh}
+.chance-wrap .chance-bias button{height:16cqh}
+.sg-board .chance-wrap .chosen{outline:3px solid #167660}
+.chance-wrap small{font-size:clamp(12px,4.7cqh,21px)}
+.sg-board .chance-wrap .chance-door{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:min(10.8cqw,22cqh);height:33cqh;min-width:0;opacity:1;background:#a05524;color:white}
+.sg-board .chance-wrap .chance-door.open{background:#415965}
+.sg-board .chance-wrap .chance-door.selected{outline:3px solid #ffe334;background:#176c66}
+.chance-wrap .chance-door .icon{width:80%;height:52%}

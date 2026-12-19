@@ -270,3 +270,29 @@ test('intro, crossfades, ducking, mute, visibility and scene reuse share one aud
   assert.equal(env.instances.length,1)
   env.finish()
 })
+
+test('rule narration advances only on completion and reports interruptions once',async t=>{
+  const env=audioHarness(t)
+  const {say,hush}=await import('../src/sound.js?river')
+  const events=[]
+  const record=status=>events.push(status)
+  await say('狼吃羊。',record)
+  env.synth.calls[0].onend()
+  assert.deepEqual(events,['ended'])
+  await say('羊和兔子都吃青菜。',record)
+  hush()
+  env.synth.calls[1].onend()
+  assert.deepEqual(events,['ended','cancelled'])
+  await say('兔子吃胡萝卜。',record)
+  env.synth.calls[2].onerror()
+  assert.equal(events[2],'unavailable')
+  env.synth.voices=[]
+  await say('狼吃兔子。',record)
+  env.finish()
+  assert.equal(events[3],'unavailable')
+  await say('狼吃兔子。',record)
+  env.synth.voices=[{lang:'zh-CN',localService:true}]
+  env.synth.dispatchEvent(new Event('voiceschanged'))
+  env.synth.calls[3].onend()
+  assert.deepEqual(events,['ended','cancelled','unavailable','unavailable','ended'])
+})

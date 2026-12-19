@@ -42,6 +42,7 @@ export function askFirst(box,prompt,accept){
     '<div class="portrait">'+i(icon)+'</div><div class="greeting">'+title+'</div><div class="row">'+
     big('cancelAsk','back','取消','small')+big('acceptAsk','check',label,'gold')+'</div></section>'
   box.setAttribute('aria-label',title)
+  const speak=()=>say(line,undefined,title.includes('·')?null:box.querySelector('.greeting'))
   const start=box.querySelector('[data-act="acceptAsk"]')
   start.disabled=true
   setTimeout(()=>{start.disabled=false},400)
@@ -54,11 +55,11 @@ export function askFirst(box,prompt,accept){
   box.onclick=ev=>{
     ev.stopPropagation()
     const id=ev.target.closest('button')?.dataset.act
-    if(id==='listenAsk')say(line)
+    if(id==='listenAsk')speak()
     else if(id==='cancelAsk'||ev.target===box){play('tap');close()}
     else if(id==='acceptAsk'&&!start.disabled){close();accept()}
   }
   box.oncancel=ev=>{ev.preventDefault();close()}
   box.showModal()
-  say(line)
+  speak()
 }

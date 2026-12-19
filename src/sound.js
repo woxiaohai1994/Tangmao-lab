@@ -1,3 +1,4 @@
+import {narrationFor,playTracks} from './voicePlayer.js'
 import {hasMusicScene,scoreStep} from './musicScore.js'
 let sound = true, music = false, unlocked = false
 let context, effectsBus, musicBus, musicTimer
@@ -303,46 +304,109 @@ function localVoice(synth){
   return voices.find(v=>/^(zh|cmn)[-_](cn|hans)([-_]|$)/i.test(v.lang))||voices[0]
 }
 
+// Fixed game labels (scores, prices, questions) are independent of speech.
+// Use the scene's dialogue area if present, otherwise show a short subtitle.
+let subtitle,subtitleTimer
+function hideSubtitle(){
+  clearTimeout(subtitleTimer)
+  subtitle?.remove()
+  subtitle=null
+}
+function showSubtitle(text){
+  const host=globalThis.document?.querySelector?.('dialog[open]')||globalThis.document?.getElementById?.('game')
+  if(!host?.append)return
+  subtitle=document.createElement('div')
+  subtitle.className='voice-caption'
+  subtitle.setAttribute('role','status')
+  subtitle.textContent=text
+  host.append(subtitle)
+  subtitleTimer=setTimeout(hideSubtitle,Math.max(3000,text.length*300))
+}
+export function captionText(text){
+  const take=narrationFor(text,[text],true)
+  return take?.custom?take.text:text
+}
+export function tellLine(element,text,speak=true){
+  element.textContent=speak?text:captionText(text)
+  if(speak)return say(text,undefined,element)
+}
+
 export function hush(){
+  hideSubtitle()
   stopWaiting?.()
   if(!narration)return
   const old=narration
   narration=null
   clearTimeout(old.timer)
-  try{old.synth.cancel()}catch{}
+  try{if(old.cancel)old.cancel();else old.synth.cancel()}catch{}
   mix()
+  old.onFinish?.('cancelled')
 }
 
-export async function say(text){
-  if(!sound||hidden())return
-  const phrase=lines(text).join(' ')
-  if(!phrase)return
-  if(!context||context.state!=='running')unlockAudio()
-  if(phrase==='海之歌'){play('seaSong');return}
+// A guided explanation advances on actual playback completion. Cancelling a
+// line must not restart speech when the player leaves or switches activities.
+export async function say(text,onFinish,caption){
+  const parts=lines(text),source=parts.join(' ')
+  if(!source)return onFinish?.('unavailable')
+  if(hidden())return onFinish?.('cancelled')
+  if(source==='海之歌'){if(sound)play('seaSong');return}
   hush()
-
+  const take=narrationFor(source,parts)
+  const phrase=take?.custom?take.text:source
+  if(take?.custom){
+    if(caption)caption.textContent=phrase
+    else showSubtitle(phrase)
+  }
+  if(!sound)return onFinish?.('cancelled')
+  if(!context||context.state!=='running')unlockAudio()
+  const urls=context&&take?.urls
+  if(urls){
+    const current={onFinish}
+    narration=current
+    mix()
+    const finish=(played)=>{
+      if(narration!==current)return
+      clearTimeout(current.timer)
+      narration=null
+      mix()
+      if(played)onFinish?.('ended')
+    }
+    current.timer=setTimeout(()=>current.cancel?.(),8000)
+    try{
+      await playTracks(context,urls,current,()=>finish(true))
+      clearTimeout(current.timer)
+      return
+    }catch{
+      if(narration!==current)return
+      current.cancel?.()
+      finish(false)
+    }
+  }
   // Never let the platform choose its default voice: it may be a network service.
   // Some browsers publish the voice list asynchronously after the first tap.
   try{
     const synth=globalThis.speechSynthesis,Utterance=globalThis.SpeechSynthesisUtterance
-    if(!synth?.getVoices||!Utterance)return
+    if(!synth?.getVoices||!Utterance)return onFinish?.('unavailable')
     function attempt(){
       const voice=localVoice(synth)
       if(!voice)return false
-      stopWaiting?.()
       const utterance=new Utterance(phrase)
       utterance.voice=voice
       if(utterance.voice!==voice)return false
+      stopWaiting?.('ready')
       utterance.lang=voice.lang
       utterance.rate=.91
       utterance.volume=.94
-      const current={synth,utterance}
-      utterance.onend=utterance.onerror=()=>{
+      const current={synth,utterance,onFinish}
+      const finish=status=>{
         if(narration!==current)return
         clearTimeout(current.timer)
         narration=null
         mix()
+        onFinish?.(status)
       }
+      utterance.onend=()=>finish('ended')
+      utterance.onerror=()=>finish('unavailable')
       narration=current
       mix()
       // Recover the music even if a suspended speech engine never sends onend.
@@ -352,19 +416,24 @@ export async function say(text){
       synth.speak(utterance)
       return true
     }
-    if(attempt()||!synth.addEventListener)return
+    if(attempt())return
+    if(!synth.addEventListener)return onFinish?.('unavailable')
     const ready=()=>{
       if(stopWaiting!==cancel||!sound||hidden())return
       try{attempt()}catch{hush()}
     }
-    const cancel=()=>{
+    const cancel=(status='cancelled')=>{
       if(stopWaiting!==cancel)return
       stopWaiting=null
       clearTimeout(timeout)
       synth.removeEventListener('voiceschanged',ready)
+      if(status!=='ready')onFinish?.(status)
     }
-    const timeout=setTimeout(cancel,1400)
+    const timeout=setTimeout(()=>cancel('unavailable'),1400)
     stopWaiting=cancel
     synth.addEventListener('voiceschanged',ready)
-  }catch{hush()}
+  }catch{
+    if(narration||stopWaiting)hush()
+    else onFinish?.('unavailable')
+  }
 }

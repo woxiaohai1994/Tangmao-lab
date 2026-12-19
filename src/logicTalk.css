@@ -1,0 +1,27 @@
+.sg-truthIsland,.sg-twinGates{--scenery:radial-gradient(ellipse at 13% 108%,#a2de86 0 42%,transparent 42.2%),linear-gradient(#85dcff,#fff3c2 64%,#d7e584 64%)}
+.tt-wrap,.gt-wrap{position:absolute;inset:3% 2% 5%;display:flex;gap:1.2cqw;align-items:center;justify-content:center;color:#523124;font-size:clamp(13px,4.6cqh,23px)}
+.tt-person,.gt-yard,.gt-questions{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;height:100%;flex:1;gap:2cqh;max-width:26cqw}
+.tt-wrap>.icon{width:16cqw;height:42cqh}
+.tt-claim{background:#fffbee;border-radius:3cqh;padding:1cqh .6cqw;text-align:center;display:grid;align-items:center;line-height:1.2;flex:1;width:100%;box-shadow:0 2px #cda06a}
+.tt-person>div:last-child,.tt-face,.gt-yard>div{display:flex;justify-content:center;align-items:center;gap:.6cqw;width:100%}
+.tt-face{height:28%;gap:0;white-space:nowrap}
+.tt-face .icon{height:100%;width:54%}
+.sg-board .tt-choice{background:#fff6c8;padding:0;width:46%;height:clamp(32px,17cqh,63px);font-size:1.1em;border-radius:2cqh;box-shadow:0 3px #d39752}
+.tt-choice.picked,.gt-card.picked{background:#06786b;color:white;box-shadow:0 3px #164c50}
+.gt-wrap{gap:3cqw}
+.gt-questions{max-width:60%;gap:1.6cqh;text-align:center}
+.gt-questions>b{font-size:clamp(13px,4cqh,20px);color:#134e62}
+.sg-board .gt-card{font-size:clamp(12px,4cqh,21px);width:100%;min-height:0;flex:1;max-height:21cqh;padding:0 .4cqw;line-height:1.08;letter-spacing:0;border-radius:2cqh}
+.gt-card:not(.picked){background:#fffbee;color:#684320;box-shadow:0 2px #d39752}
+.gt-wrap button:disabled,.tt-wrap button:disabled{opacity:1;filter:none}
+.gt-questions:has(.picked) .gt-card:not(.picked){opacity:.56}
+.gt-yard{max-width:36%}
+.gt-yard>div{height:62%;gap:2cqw}
+.gt-yard .gt-guards{height:31%;gap:0}
+.gt-guards b{white-space:nowrap;border-radius:1em;background:#fffaf0;padding:.3em}
+.gt-guards .icon{width:33%;height:100%}
+.sg-board .gt-door{position:relative;background:repeating-linear-gradient(90deg,#dc8944 0 21%,#ce7435 21% 25%);border:1.2cqh solid #88461f;border-radius:99px 99px 2cqh 2cqh;box-shadow:0 .8cqh #67371d;width:43%;height:100%;padding:0;color:white;font-size:inherit}
+.gt-door span{background:#773e21;padding:0 .3em;border-radius:1em}
+.gt-door b,.gt-door .icon{position:absolute;width:18%;aspect-ratio:1;right:8%;bottom:12%;border-radius:100%;background:#ffde4a}
+.gt-door.picked{outline:3px solid white}
+@container (max-width:670px){.tt-wrap:has(.tt-person:nth-child(6)) .tt-face{flex-direction:column;font-size:12px}.tt-face .icon{min-height:0}}

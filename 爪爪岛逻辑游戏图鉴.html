@@ -1,0 +1,405 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>爪爪岛 · 逻辑游戏图鉴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#173a39;font:16px/1.68 system-ui,"PingFang SC",sans-serif}main,header>div{width:min(1150px,92%);margin:auto}header{background:#103f40;color:#fff7e1;padding:36px 0 44px}header>div{position:relative}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,56px);line-height:1.35;margin:10px 0 14px;letter-spacing:.02em}header p{max-width:650px;color:#d4e8e1}small,.eyebrow{font-size:13px;font-weight:650;letter-spacing:.09em}.eyebrow{color:#f6c685}header svg{position:absolute;right:2%;top:12%;width:23%}button,select,input{font:inherit;color:inherit;border:1px solid #ccd9d1;background:#fffefa;border-radius:10px;padding:8px 13px;cursor:pointer;font-size:14px}input{cursor:text;min-width:130px;flex:1}button:hover,select:hover{border-color:#157164}button[aria-pressed=true]{background:#196356;color:white;border-color:#196356}a{color:#156252;text-underline-offset:4px}section{margin:32px auto}.panel{padding:22px 26px;background:#e6eee4;border-radius:18px}summary{cursor:pointer;font-weight:650}summary span{margin-left:8px;color:#4a6961;font-size:14px;font-weight:400}.panel p{margin:12px 0}.panel h3{font-size:17px}.demo{background:#fffcf3;border-radius:14px;padding:18px}.demo p{margin:6px 0}#holes,#days,nav,.tools,.tail,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}#holes{margin:14px 0;gap:12px}#holes b{border-radius:50% 50% 12px 12px;background:#196356;color:white;font-size:20px;text-align:center;width:52px;padding:10px 0}#holes .empty{background:#e2e4db;color:#697670}#holes .check{background:#ffc26a;color:#53340d;outline:2px solid #9a5216;outline-offset:2px}#days button{padding:6px 12px}.tools{margin:18px 0 10px}nav button{border-radius:30px}#report{margin:14px 0 0;font-size:14px;color:#526963}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:start}.card{border-radius:16px;background:#fffefa;border:1px solid #e0e3d8;padding:18px 20px;display:flex;flex-direction:column}.line,.tail{justify-content:space-between}.line small{color:#50746a;font-variant-numeric:tabular-nums}.line button{font-size:13px;border-radius:40px;padding:4px 10px}.card h3{font-size:20px;line-height:1.45;margin:8px 0}.card p{font-size:15px;color:#334d49}.card details{margin-top:14px;padding-top:10px;border-top:1px dashed #d5ded5;font-size:14px}.card details p{margin:8px 0}.card summary{color:#196356}.card a{font-size:13px}.tail{font-size:13px;color:#71654e;margin-top:12px;justify-content:flex-start}.tag{background:#ffedc9;padding:1px 8px;border-radius:5px;color:#744914}.group{margin:26px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:22px}.group small{letter-spacing:0;font-weight:400;color:#567169}.muted,footer{color:#526963;font-size:14px}footer{padding:22px 0 60px;border-top:1px solid #c9d5cc}aside{margin-top:12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cols p{font-size:15px}.cols div{padding:0 12px 0 0}#list{white-space:pre-wrap;user-select:all;font-size:14px}#list:not(:empty){background:#e1eee7;padding:12px;border-radius:8px}#top{float:right}button:focus-visible,summary:focus-visible{outline:3px solid #d69235;outline-offset:3px}
+@media(max-width:970px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header svg{display:none}}@media(max-width:640px){.grid,.cols{grid-template-columns:1fr}.group{gap:4px}.group small{display:block;width:100%}.panel{padding:15px}.demo{padding:12px}#holes b{width:15%;font-size:16px}#holes{gap:5%}.tools input{flex-basis:100%}nav button,.tools button,select{padding:7px 10px}.cols{gap:0}.panel summary span{display:block;margin:0}.card{padding:15px 17px}header{padding:26px 0}.panel{margin:20px 0}}
+@media print{body{background:white}header{color:black;background:white;padding:0}header p,.eyebrow{color:#333}header svg,button,nav,.tools,#top{display:none}.grid{grid-template-columns:repeat(2,1fr)}.card,.panel{break-inside:avoid}.card{padding:12px}.card p{font-size:12px}}
+</style></head><body>
+<header><div><div class="eyebrow">爪爪岛　 /　 亲子玩法研究　 01</div><h1>逻辑游戏图鉴</h1><p>8 类 · 80 个选题　从分果汁到竞拍下一步棋</p><p>先读题，再展开看思路。选出想试的玩法，点「看备选」就能汇总编号。</p>
+<svg viewBox="0 0 270 150" aria-hidden="true"><g fill="none" stroke="#a4cfc4" stroke-width="3" stroke-linejoin="round"><path d="M8 105Q28 92 48 105T88 105T128 105T168 105T208 105T248 105M28 126Q48 113 68 126T108 126T148 126T188 126T228 126"/><path fill="#83c9bc" d="M50 77H213L188 100H77Z"/><path d="M132 78V7"/><path fill="#fff1cd" stroke="none" d="M123 12V68H62Z"/><path fill="#f2b460" stroke="none" d="M141 16L193 68H141Z"/></g><circle cx="217" cy="24" r="17" fill="#f9c779"/></svg></div></header>
+<main>
+<section class="panel"><details open><summary>五个洞，为什么要连查两天 4 号洞？<span>点选天数，看狐狸还有哪些藏法</span></summary>
+<p>每天早上只查一个洞。狐狸每晚必须挪到相邻洞，到了端点只能往回走。下面假设此前一直没找到。绿色和金色都是今天仍有可能的藏身处，金色是今天检查的洞。</p>
+<div class="demo"><div id="days"></div><div id="holes"></div><div id="story" aria-live="polite"></div></div>
+<p class="muted">如果第 1 天在偶数洞，前三天就能找到。若它从奇数洞出发，到第 4 天一定在偶数洞。此时反向再扫一遍，正好补上另一组。<a href="https://gurmeet.net/puzzles/fox-in-a-hole/" target="_blank" rel="noopener">五洞原题与其他走法</a></p></details>
+<details><summary>分酒、海盗、拍卖怎么出第一关？</summary><div class="cols"><div><h3>01　果汁分给两人</h3><p>先用 4、3、1 斤的坛子，3 步就能平分。再上 8、5、3。按大、中、小记录每次倒完的量，最短的一条路线如下。<br>(8,0,0) → (3,5,0) → (3,2,3) → (6,2,0) → (6,0,2) → (1,5,2) → (1,4,3) → (4,4,0)。<br>第 4 步后小坛只差 1 斤就满，正好能从满的中坛取走 1 斤。最后试 6、4、2，能解释为何分不出 3 斤也算过关。</p></div>
+<div><h3>51　海盗投票</h3><p>先玩三人分 10 枚，再玩五人分 100 枚。提案人投自己，至少半数赞成即过。未过就离场，下一人重提。依次在乎留场、钱多，相同则投反对。只剩 D、E 时 D 一票即可全拿。加入 C，C 用 1 枚争取 E。加入 B，B 用 1 枚争取 D。于是 A 要争取的是 C 和 E。</p></div>
+<div><h3>61　越拍越亏</h3><p>奖品值 10 枚。甲报 9，乙报 10。甲停下损失 9 枚，若改报 11 且乙停下，甲只亏 1 枚。但乙也面对同样的诱惑。用一次性的练习筹码，每次加 1，设上限，停下来比较双方净收益。</p></div>
+<div><h3>63　把下一步拍下来</h3><p>双方各有 5 枚筹码，暗中竞价。你用 3 枚赢下这次落子权，筹码交给对方，于是下轮你只剩 2 枚，对方有 8 枚。做成井字棋残局，最后一格能赢吗？平价时用轮换优先标记，交给这次未行动的人。</p></div></div></details>
+<details><summary>首批建议和项目现状</summary><p>先试 02 过河、01 分果汁、12 称珍珠、11 找狐狸、41 拿贝壳、51 海盗投票。依次练习守规则、规划步骤、设计实验、排除所有可能、预判对方、从结局倒推。亲子同屏另选 62 竞拍宝物。</p><p>现有海底世界已包含 4×4 贝壳数独、旋转水管、点亮九宫格水晶。这三项未计入 80 个选题。可沿用听题、提示和重试方式。森林放狐狸，码头放船和坛子，海盗爷爷主持投票和竞拍。拍卖只用当局筹码，避免影响岛上存档。</p><p>判定建议：分酒认所有合法解，最短步数是额外挑战。找狐狸要让所有逃跑路线都失效，如果漏掉了一条就回放它。拍卖、谈判看每个人最后得失，允许出现多个合理选择。</p></details></section>
+<section id="pick"><h2>挑选玩法</h2><div class="tools"><input type="search" placeholder="搜编号、谜题、场景或关键词" aria-label="搜索"><select aria-label="难度"><option value="">所有难度</option><option>入门</option><option>进阶</option><option>挑战</option></select><button id="first" aria-pressed="false">首批建议</button><button id="ns" aria-pressed="false">Switch 参考</button><button id="saved" aria-pressed="false">看备选</button><button id="reset">清除筛选</button></div><nav aria-label="分类"></nav><p id="report" role="status"></p><aside id="list"></aside><div id="results"></div></section>
+<footer><a id="top" href="#pick">回到筛选 ↑</a><b>使用说明</b><p>这是供讨论的选题图鉴。难度按建议起始关估计。每张卡的链接指向原题、同类规则或可试玩的参考。岛上的角色、数值、平局处理及关卡安排是改编建议。一个题型可以有多种规则，出题时须交代清楚。备选仅尝试保存在当前浏览器本地，需长期保留时可复制汇总文字。</p>
+<p>延伸浏览　<a href="https://www.nintendo.com/ph/switch/as7t/index.html">任天堂完整清单</a>　<a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/">Simon Tatham 在线谜题</a>　<a href="https://www.nikoli.co.jp/en/puzzles/">Nikoli 规则库</a>　<a href="https://web.mit.edu/sonka89/www/puzzleswithoutsolutions.pdf">Yakoubov 题集</a>　<a href="https://nrich.maths.org/games/nim-games">剑桥 NRICH 策略游戏</a></p></footer></main>
+<script>
+const $=s=>document.querySelector(s),seq=[2,3,4,4,3,2],holes=[1,2,3,4,5]
+function showDay(d){
+ let possible=holes
+ for(let k=0;k<d;k++)possible=holes.filter(x=>possible.some(y=>y!==seq[k]&&Math.abs(x-y)===1))
+ $('#days').innerHTML=seq.map((x,i)=>'<button aria-pressed="'+(i===d)+'" data-day="'+i+'">第 '+(i+1)+' 天</button>').join('')
+ $('#holes').innerHTML=holes.map(x=>'<b class="'+(x===seq[d]?'check':possible.includes(x)?'':'empty')+'">'+x+'</b>').join('')
+ $('#story').textContent='可能在 '+possible.join('、')+' 号洞。查 '+seq[d]+' 号。'+['如果扑空，今晚从 1 号出来的狐狸仍能进入 2 号。','2 号昨天查过，今天却重新有可能了。','若仍没找到，今晚它只能走到 2 或 4 号。','昨晚它可能从 3 或 5 号走进 4 号！这次再查，若扑空，它今天就在 2 号。','昨天只剩 2 号，今天只能在 1 或 3 号。若 3 号是空的，今晚必从 1 号进 2 号。','只剩这一个位置，一定能找到。'][d]
+}
+$('#days').onclick=e=>{if(e.target.dataset.day!=null){showDay(+e.target.dataset.day);$('#days [aria-pressed=true]').focus({preventScroll:true})}};showDay(3)
+const groups=['倒水与过河','搜寻与实验','真话与暗号','图形与路线','棋局与必胜法','分配与合作','拍卖与竞价','规律与不可能']
+const questions=['怎么安排每一步，才能顺利到达终点？','一次行动，能排除多少种可能？','别人说了什么，又知道些什么？','局部都说得通，放在一起还行吗？','对手总能反击，哪一步仍然稳妥？','改变一条规则，谁会改变选择？','赢下这一轮，代价是什么？','什么东西从头到尾都不会变？']
+const refs={
+ "24": [
+  "NRICH 24 点",
+  "https://nrich.maths.org/problems/24-game"
+ ],
+ "jug": [
+  "三坛分水",
+  "https://www.cut-the-knot.org/Curriculum/Arithmetic/3Jugs.shtml"
+ ],
+ "river": [
+  "过河题组",
+  "https://www.transum.org/software/River_Crossing/"
+ ],
+ "bridge": [
+  "多伦多大学过桥题",
+  "https://www.cs.toronto.edu/~brudno/csc373w10/fab4puzzle.pdf"
+ ],
+ "mit": [
+  "Yakoubov 经典谜题集",
+  "https://web.mit.edu/sonka89/www/puzzleswithoutsolutions.pdf"
+ ],
+ "frog": [
+  "NRICH 跳蛙",
+  "https://nrich.maths.org/solving-together-frogs"
+ ],
+ "hanoi": [
+  "MathWorld 汉诺塔",
+  "https://mathworld.wolfram.com/TowerofHanoi.html"
+ ],
+ "s": [
+  "Simon Tatham 在线题库",
+  "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
+ ],
+ "n": [
+  "Nikoli 规则库",
+  "https://www.nikoli.co.jp/en/puzzles/"
+ ],
+ "sw": [
+  "任天堂收录列表",
+  "https://www.nintendo.com/ph/switch/as7t/index.html"
+ ],
+ "fox": [
+  "五洞狐狸",
+  "https://gurmeet.net/puzzles/fox-in-a-hole/"
+ ],
+ "fake": [
+  "NRICH 天平题",
+  "https://nrich.maths.org/problems/spot-fake"
+ ],
+ "light": [
+  "NRICH 一次称量",
+  "https://nrich.maths.org/problems/money-measure"
+ ],
+ "fruit": [
+  "三个水果箱",
+  "https://www.mathsisfun.com/puzzles/crates-of-fruit.html"
+ ],
+ "horse": [
+  "五条赛道问题",
+  "https://www.mathsisfun.com/puzzles/race-5-at-a-time-solution.html"
+ ],
+ "tw": [
+  "二十问",
+  "https://cs.wellesley.edu/~cs204/assignments/twenty/20questions.html"
+ ],
+ "cop": [
+  "图上的追逐",
+  "https://dwest.web.illinois.edu/regs/copno.html"
+ ],
+ "lie": [
+  "骑士和无赖",
+  "https://www.mathsisfun.com/puzzles/knights-and-knaves.html"
+ ],
+ "z": [
+  "爱因斯坦逻辑题",
+  "https://www.mathsisfun.com/puzzles/einstein-puzzles-index.html"
+ ],
+ "hat": [
+  "斯坦福帽子题",
+  "https://logic.stanford.edu/intrologic/puzzles/prisoners.html"
+ ],
+ "cs": [
+  "CS Unplugged 翻卡片",
+  "https://www.csunplugged.org/en/at-home/mind-reading-magic/"
+ ],
+ "cheryl": [
+  "生日问题",
+  "https://sumo.stanford.edu/pdfs/mathmingle/MathMingle_April8th2016.pdf"
+ ],
+ "mud": [
+  "康奈尔共同知识",
+  "https://www.cs.cornell.edu/~rafael/networks-html/chapter17.html"
+ ],
+ "bulb": [
+  "灯泡问题",
+  "https://www.ocf.berkeley.edu/~wwu/papers/100prisonersLightBulb.pdf"
+ ],
+ "box": [
+  "普林斯顿盒子问题",
+  "https://aofa.cs.princeton.edu/online/slides/AAqa5.pdf"
+ ],
+ "queen": [
+  "MathWorld 皇后问题",
+  "https://mathworld.wolfram.com/QueensProblem.html"
+ ],
+ "knight": [
+  "MathWorld 骑士巡游",
+  "https://mathworld.wolfram.com/KnightsTour.html"
+ ],
+ "trail": [
+  "MathWorld 欧拉路径",
+  "https://mathworld.wolfram.com/EulerianPath.html"
+ ],
+ "nim": [
+  "NRICH 取子游戏",
+  "https://nrich.maths.org/games/nim-games"
+ ],
+ "nim2": [
+  "NRICH 多堆取子",
+  "https://nrich.maths.org/problems/nim"
+ ],
+ "chomp": [
+  "UCLA 巧克力游戏",
+  "https://www.math.ucla.edu/~tom/Games/chomp.html"
+ ],
+ "row": [
+  "两端取币",
+  "https://ics.uci.edu/~goodrich/teach/cs161/notes/dynamic"
+ ],
+ "pir": [
+  "杜克大学海盗题",
+  "https://www2.stat.duke.edu/~banks/790gdrr-lectures.dir/Zhangpresentation.pdf"
+ ],
+ "fair": [
+  "普林斯顿公平分配",
+  "https://web.math.princeton.edu/math_alive/6/Notes2.pdf"
+ ],
+ "ult": [
+  "EconPort 最后通牒",
+  "https://econport.gsu.edu/content/handbook/trustreciprocity/experiments/ultgame.html"
+ ],
+ "pd": [
+  "斯坦福囚徒困境",
+  "https://plato.stanford.edu/entries/prisoner-dilemma/"
+ ],
+ "beauty": [
+  "猜平均数",
+  "https://www.chicagobooth.edu/review/keyness-beauty-contest"
+ ],
+ "chicken": [
+  "斯坦福胆小鬼博弈",
+  "https://www-cs-faculty.stanford.edu/people/eroberts/courses/soco/projects/game-theory/chicken.html"
+ ],
+ "blotto": [
+  "普渡大学资源分配博弈",
+  "https://business.purdue.edu/research/working-papers-series/2010/1252.pdf"
+ ],
+ "public": [
+  "经济学实验指南",
+  "https://online.ucpress.edu/collabra/article/7/1/19004/116331/Economic-Games-An-Introduction-and-Guide-for"
+ ],
+ "stag": [
+  "合作博弈",
+  "https://assets.press.princeton.edu/chapters/s9_8767.pdf"
+ ],
+ "dollar": [
+  "Shubik 美元拍卖原文",
+  "https://www.math.utoronto.ca/mpugh/Teaching/Sci199_03/dollar_auction_1.pdf"
+ ],
+ "gops": [
+  "GOPS 纸牌规则",
+  "https://www.pagat.com/misc/gops.html"
+ ],
+ "rich": [
+  "伯克利竞价游戏",
+  "https://mathcircle.berkeley.edu/sites/default/files/archivedocs/2014_2015/lectures/1415lecturespdf/Adv%20-%202015.01.27.pdf"
+ ],
+ "auc": [
+  "四种基本拍卖规则",
+  "https://pages.nyu.edu/debraj/Courses/GameTheory2003/Readings/KlempererSurvey.pdf"
+ ],
+ "vick": [
+  "斯坦福拍卖理论",
+  "https://cs.stanford.edu/~tim/papers/cacm.pdf"
+ ],
+ "lupi": [
+  "莱比锡大学 LUPI",
+  "https://www.mathcs.uni-leipzig.de/math/abteilungen/didaktik-der-mathematik/lupi-spiel"
+ ],
+ "pay": [
+  "全支付拍卖",
+  "https://ecommons.cornell.edu/bitstream/handle/1813/72104/Anderson38_All_pay_auction.pdf?isAllowed=y&sequence=1"
+ ],
+ "curse": [
+  "耶鲁赢家诅咒课堂",
+  "https://oyc.yale.edu/economics/econ-159/lecture-24"
+ ],
+ "inv": [
+  "伯克利不变量讲义",
+  "https://mathcircle.berkeley.edu/sites/default/files/handouts/2021/BMC-invariants.pdf"
+ ],
+ "head": [
+  "蒙眼翻币",
+  "https://sites.williams.edu/mathriddles/difficulty/medium/dont-flip-out/"
+ ],
+ "lock": [
+  "罗格斯大学柜门题",
+  "https://sites.math.rutgers.edu/~sg1108/puzzles"
+ ],
+ "magic": [
+  "NRICH 幻方",
+  "https://nrich.maths.org/articles/magic-sums-and-products"
+ ],
+ "monty": [
+  "三门问题",
+  "https://math.hmc.edu/funfacts/monty-hall-problem/"
+ ],
+ "u": [
+  "逻辑谜题集",
+  "https://people.cs.umass.edu/~pthomas/LogicPuzzles.html"
+ ],
+ "bridges": [
+  "查看在线玩法",
+  "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/bridges.html"
+ ],
+ "lightup": [
+  "查看在线玩法",
+  "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/lightup.html"
+ ],
+ "loopy": [
+  "查看在线玩法",
+  "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/loopy.html"
+ ],
+ "blackbox": [
+  "查看在线玩法",
+  "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/blackbox.html"
+ ],
+ "pearl": [
+  "查看在线玩法",
+  "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/pearl.html"
+ ],
+ "tracks": [
+  "查看在线玩法",
+  "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/tracks.html"
+ ],
+ "flood": [
+  "查看在线玩法",
+  "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/flood.html"
+ ]
+}
+const data=`
+三坛分酒|2|jug|8、5、3 斤的坛子只有大坛满。不能外加或倒掉，每次倒到一坛空或另一坛满，怎样平分？|倒出一个缺口，就相当于有了新量杯。最短解见上方分酒示例。|码头点起点和终点，果汁自动倒完。让玩家回看哪一步量出了 1 斤。
+狼、羊和菜过河|1|river|船夫一次至多带一样。没船夫看着，狼会吃羊，羊会吃菜。怎样全部运走？|每次离岸都要检查两岸。已经送走的东西有时还得带回来。|小船先只装两种货练习。危险时把冲突的两者圈出来，允许撤回。
+提灯过桥|2|bridge|四人过桥各需 1、2、5、10 分钟。桥限两人，必须带灯，同走按慢的算。17 分钟够吗？|比较两位慢者一起走和分开走的代价。快者送灯也占时间。|拖人上桥，时间轴显示每一趟，试试换谁把灯送回来。
+大人小孩渡河|1|river|小船一次能坐一个大人或至多两个孩子。两个孩子如何帮助三个大人都过河，最后自己也过去？|孩子在两岸各留一个，就能轮流把船送回。|用两只小猫运大熊，成功一轮后增加大熊数量，找反复可用的步骤。
+小鸟和猫过河|2|river|三只小鸟和三只猫坐双人船。两岸只要有鸟，猫就不能比鸟多。谁都能划船，船不能空走。|对岸安全并不代表原岸安全。先找两边都能停留的组合。|两岸各用一条数量带，松手后再提示哪一岸不安全。
+汉诺塔|1|hanoi|三根柱子，一次只动最上面一盘，大盘不能压小盘。怎么把整叠移到指定柱？|要搬最大盘，先把其余整叠挪到备用柱。把动作缩小再重复。|三座礁石垒贝壳。从两层升到四层，鼓励玩家先指出哪个位置要腾空。
+青蛙换岸|1|frog|左右两队青蛙相向排列，中间空一格。只能向前挪一格或跳过一只到空格，怎样换边？|每对相向的蛙需要交错一次。空位的位置决定下一跳。|荷叶上先各放两只。卡住时倒带，找出最后还能换方向走的一步。
+双绳计时|2|mit|两根燃速不均的绳子各烧完需一小时。只许点端头，如何测 45 分钟？|同时点一根的两头，另一根只点一头。观察第一根用完时第二根还剩多少燃烧时间。|用两条虚拟发光藤表示。隐藏刻度，用不同速度演示同一方法。
+滑块开路|1|sw|挪动挡路木块，只可滑进空位，怎样让小船穿出港口？|先找出口前必须清走的方块，再倒推它需要的空间。|俯视船坞，限制木船沿船身方向移动。先练两艘互挡，再做连续让路。
+独立钻石棋|2|s|棋子沿直线跳过一颗相邻棋，落到空位并移走被跳的棋。能只留一颗在中心吗？|从最后一跳倒推，提前给终点附近留好跳板。|用珍珠跳格。先从终局反向生成两三步的小盘，保证有解。
+五洞猎狐狸|2|fox|狐狸每晚必走相邻洞，每早只能查一个洞。怎样保证找到它？|位置的奇偶每天翻转。连续扫一组起点，再换组扫。五洞最少 6 天。|森林先玩三洞，再玩四洞和五洞。失败就回放一条能躲过所有检查的路径。
+天平找轻珠|1|fake|9 颗珠子只有一颗偏轻。用无砝码天平称两次，能保证找到吗？|天平有左轻、右轻、平衡三种消息。第一次怎样分，才能让每种结果都只剩 3 颗？|从 3 颗开始。称完自动淡化已排除的珠子，最后再隐藏辅助。
+一次称出假货箱|2|light|5 箱珠子里一整箱每颗 9 克，其他每颗 10 克。每箱至少 5 颗，电子秤只用一次，怎样找出那箱？|让每箱贡献不同颗数，缺失的克数就能指向箱号。|码头每箱拖若干颗到秤盘，预览全是真的应有多重。
+全贴错的水果箱|1|fruit|三箱分别装苹果、梨、混合水果。标签全错，只能从一箱摸一颗，怎样改对全部标签？|贴着混合的那箱一定是纯的。再用另外两个标签也错排除剩余可能。|菜园只开一扇观察窗，之后让孩子亲手交换三块牌子。
+二十问寻宝|1|tw|16 个编号里藏一把钥匙。每次只能问一个答案为是或否的问题，四次够吗？|尽量让两种回答留下的候选数一样多。|让孩子圈出要询问的宝箱，直接比较回答前后的数量。
+猜色密码锁|2|sw|猜一排彩珠。每次只知道颜色位置全对的数量，以及颜色对但位置错的数量。|一次只改变一个条件有助于对照。重复色要逐颗匹配，不能重复计分。|沉船宝箱先用三格且不重复。保留每轮记录，逐步加入重复颜色。
+25 匹马找前三|3|horse|每次最多五匹同跑，只看名次，速度恒定且无并列。能否用七场找出总前三？|五组先各赛一场，再让组冠军赛。凡已知至少三匹比它快的都可排除。|赛马换成海豚竞速，用箭头画出谁快过谁，玩家安排最后的参赛名单。
+两枚蛋测楼层|3|mit|100 层楼，两枚相同的蛋。超过安全层必碎，完好可复用。最坏情况下怎样少试几次就确定最高安全层？|第一枚一旦碎掉，只能逐层试。每再试一次，给下一段预留的层数就要少一。|灯塔改用两只耐压探测器，比较等距试与逐渐缩小间距的最坏次数。
+黑箱探珠|2|blackbox|看不见盒里的球。光线遇球正面会停止，靠近球会偏折。能从边缘进出口反推球的位置吗？|先试能区分两种摆法的光路。不同布局有时会产生相同观测。|海底声呐先公开一颗球教反射规则，再遮住。按所有边缘的观测是否相符判定。
+路网追捕|2|cop|双方位置可见，每轮追者先走，逃者后走，可停留或走到相邻点。怎样在树状路网抓住对手？|守住路口，逐步缩小逃者所在的分支。路网加一条环路，策略可能失效。|把五洞狐狸换成看得见的小螃蟹。比较直道、分叉和圆环，试加第二位追者。
+真话岛与假话岛|1|lie|居民各自固定说真话或假话。甲说我们两个都是骗子，乙没说话。他们分别是哪一类？|假设甲说真话会产生矛盾。再看一句话为假究竟排除了什么。|人物头顶放对话气泡，拖身份徽章，逐句核对能否成立。
+两扇门和两个守卫|2|u|两位守卫都知道出口，一个恒真一个恒假。只能向其中一位问一次，怎么选门？|把另一人的回答包含在问题里，让两个身份产生同一种误导。|洞穴里提供几张问句卡。通关后交换两名守卫的身份再试。
+谁住哪间屋|1|z|三间小屋、三位居民、三只不同宠物。根据住在隔壁、在左边、养了哪只等线索完成配对。|把肯定和排除分别做标记，一项确定后再消掉同列选择。|小屋门前拖放角色和宠物。先三家再五家，出题前检查是否唯一。
+帽子队列|3|mit|一列人各戴黑白帽，只看见前方，从最后一人开始报自己帽色。可以事先商量，怎样保证最多错一个？|最后一人的回答传递前面黑帽总数的奇偶。其他人结合已听到的信息依次更新。|先让四个伙伴排队，镜头切到发言者视角，只显示其看得见和听得见的信息。
+翻牌读心术|1|cs|方阵里每行每列的黑牌数原来都是偶数。一人偷偷翻一张，另一人能立刻指出它吗？|找出唯一变成奇数的行和列，交点就是目标。|亲子轮流翻牌和找牌，再挑战由孩子自己布置校验行、列。
+生日是哪天|3|cheryl|两人分别知道月份和日期。对照共同的日期表，根据几轮我不知道、现在知道了，锁定生日。|某人说不知道，说明他手里的信息至少对应两个仍可能的日期。|以岛上节日做日历，每轮先切换视角，再删去与发言矛盾的候选。
+额头泥点|3|mud|每人能看见别人额头的泥点。老师公开说至少一人有泥，每轮同时回答是否能确定自己有泥。几轮后知道？|从只有一人沾泥推起。大家都没举手，会让所有人同时排除一种情况。|先两人再三人。让孩子从不同角色的眼睛看同一轮，解释沉默提供了什么。
+一盏灯传消息|3|bulb|伙伴随机逐个进屋，屋里只有一盏初始关闭的灯。能事先商量，之后怎样确定每个人都来过？|指定一人计数。其余人各只负责一次开灯，由计数员关灯并记一次。|从四名伙伴开始，保证每人反复有机会进屋。允许重放访问顺序，观察重复计数。
+编号盒子接力|3|box|100 人各找自己的编号，编号随机装进 100 个盒子，每人最多开 50 个，复原后不能通信。如何提高全员成功率？|从自己的号码开始，按找到的号码指向下一个盒子。成败取决于最长的循环。|先做 6 人各开 3 盒，用彩线画出循环。比较多次成功率，不承诺每局成功。
+聚会握手谜题|2|mit|四对搭档参加聚会，搭档间不握手，其他两人至多握一次。主人问其余七人握手几次，答案全不同。主人的搭档握过几次？|回答 6 次的人和回答 0 次的人一定是搭档。暂时拿走这一对，再找剩下人的两个极端。|让八个伙伴围坐，点击两人画出握手线。先用两对搭档说明规则，再增加人数。
+岛屿架桥|1|bridges|岛上数字表示所需桥数。横竖连接最近的岛，每对最多两桥，桥不交叉，最后全部连通。|先处理出口很少、要桥很多的岛。局部数量刚好也可能留下孤岛。|这是最贴合海岛的棋盘题。画桥后亮起通航区域，让孩子看见哪里还断着。
+帐篷和树|1|s|每棵树横竖相邻处配一顶帐篷，帐篷连斜角也不能相碰，行列有总数提示。|先排除数量为零的行，再找只剩一个搭帐位置的树。|森林露营，拖帐篷并画绳配对。选中一顶就显示周围禁放格。
+灯塔照明|2|lightup|灯沿横竖方向照到墙为止。照亮所有空格，灯不能互照，数字墙限制相邻灯数。|有些角落只有一处能照到。先反过来问这块暗处能被哪里照亮。|沿礁石布灯，点击黑暗格反查可选灯位。进阶关才加入数字墙。
+海岸画圈|2|loopy|沿小格边画唯一闭环，数字表示该格周围有几条边被经过。不能分叉或交叉。|每个点最后只能接零条或两条线。过早封闭的小圈会困住其余线段。|把环画成围海浮标，短按画边，再按标记不能走。
+方块画|1|s|行列旁的数字按顺序给出连续涂色段的长度，段间至少留一格。完成后会出现什么图？|想象同一段靠最左或最右摆放，两边都盖住的格子可以先确定。|5×5 先画小鱼，10×10 再画帆船。既能填色，也能标空格。
+分割牧场|1|n|把整张方格图划成矩形，每块恰含一个数字，面积必须等于该数。|同一面积可能有不同长宽。先看边界和其他数字排除了哪些摆法。|菜园拖矩形围栏，松手显示格数。先用 2、3、5，再加入 6 和 8。
+摩天楼|2|s|每行每列各摆高度 1 至 4 的楼各一座。边缘数字表示从该方向能看到几座楼。|看到一座说明最高楼在最前。看到四座意味着高度逐个增加。|用不同高度的椰树，点岸边切换平视和俯视。遮挡关系直接可见。
+八皇后|2|queen|在 8×8 棋盘上放八枚棋，任意两枚不同排、不同列、不同斜线。|每排只能放一个。找候选最少的排，矛盾时返回上一个选择。|四只海鸥从 4×4 起步，选中就显示视线。接受所有正确摆法。
+一笔走遍桥梁|1|trail|沿道路行走，每条路只能走一次，路口可以重复经过。能否走完所有路？|道路连成一片时，连接奇数条路的路口只能有零个或两个。|让小邮差先选起点。无解时允许添加一条桥，把地图修成可走的样子。
+骑士巡游|3|knight|马每次走一个日字，能不能不重复地踩遍棋盘上每格？|优先考虑出去后选择少的格子，避免把角落过早封死。这只是启发，仍可能需回退。|从可解的 5×5 开放路线开始，允许标出下一步的出口数量。
+拿最后一枚贝壳|1|nim|13 枚贝壳，两人轮流拿 1 到 3 枚，拿到最后一枚就赢。先手如何保证赢？|从最后四枚倒推。先拿 1 枚，以后每对回合凑成 4。|海盗爷爷当对手。熟练后改成拿最后一枚输，观察孩子会不会调整目标。
+多堆取石子|2|nim2|每轮只从一堆拿走任意正数颗，拿完最后一颗获胜。怎样应对两堆或三堆？|两堆可把局面变成一样多，再模仿对方。三堆可进一步研究二进制配对。|先用两串珍珠让孩子发现对称，再上小型三堆残局。
+小心最后一块巧克力|2|chomp|选一格，吃掉它及其右上方整个矩形，包含同行右侧和同列上方。吃到左下苦块就输。|正方形棋盘可先留下两条等长边，然后镜像对方的动作。|餐桌从 3×3 换到 3×4，寻找原先对称策略何时失效。
+两端取金币|2|row|一排金币标有分值，两人轮流从左端或右端拿一枚，最后总分高者赢。|拿走眼前最大的，可能暴露更大的给对手。偶数枚时还能比较奇偶位置总和。|先用 8、15、3、7。允许试完左端后倒带再试右端，对照对方最优回应。
+点格棋|1|sw|轮流连相邻两点的横边或竖边，封完方格得分并继续走，最终比谁占格多。|补第三条边可能送分。有时让出两格反而能控制下一条长链。|从 2×2 小格开始，完成最后一边时用旗子标占领者。
+兔子与猎犬|2|sw|一兔对三犬。兔能沿线前后走，犬只能向前或平移，每回合动一只。犬想围住兔，兔想绕到犬后。|三犬要占住通道，最靠近兔子的犬未必该先动。|桥头分叉地图，亲子互换角色，另设连续横移达到上限判兔胜，防止拖延。
+播棋|1|sw|选己方一坑，抓起全部种子，按顺序逐坑撒一颗。采用末颗进己方仓可再走的版本。|先预判最后一颗落在哪里，再考虑连走后的局面。|菜园用种子。入门只要求触发一次连走，进阶才引入对面捕获和结算。
+四子连线|1|sw|两人轮流往竖槽投子，棋子落到底部，先横、竖、斜连四子者胜。|找一手同时制造两条获胜路线，也要防止自己的子替对方垫高。|海边竖棋盘先给一步取胜、一步防守的残局，再玩整局。
+九子棋|2|sw|每人九子，先布子再沿线移到邻空位，三子成线就取掉对手一子。|一枚棋能在两条线上来回成三。留意封路和反复成线的威胁。|先做移子阶段残局。上整局前再明确成线保护、剩三子能否跳跃与和局规则。
+六角连通棋|2|sw|两人轮流占一个六角格，各自想用己方棋子连接指定的一对对边。|留出两条互为替补的连接点，对手一手只能挡一处。|两队各接一条海运线。先在 5×5 盘做差一步连通的残局，再开放对战。
+海盗分金币|3|pir|五人按顺序提案分 100 枚，提案者有投票权，至少一半同意即过。失败者离场。怎么让第一个人留场并拿最多？|先保留场，再比钱多，同等条件反对。由后往前推，五人按顺序得 98、0、1、0、1。|海盗爷爷先演两人局。投票时点开每人，比较接受和否决后能拿多少。
+你切我选|1|fair|两人喜爱的水果口味不同。一人切蛋糕，另一人先挑。怎样让切的人确信自己至少得到心中一半的价值？|切的人按自己的喜好等分，挑的人按自己的喜好先拿。面积相等不一定价值相等。|用两个人不同的草莓和奶油喜好条，轮流扮演切和选。
+最后修剪者|2|fair|三人分可切的蛋糕。第一人切出自己认为的三分之一，后面的人若觉得太大就削小。最后修剪者取走这一份。|没人修就归第一人。削下的放回，余下两人你切我选。每个人都能按自己的标准争取应得份额。|在野餐垫上用三个伙伴的偏好显示比例。讨论都有足份是否代表没人羡慕。
+最后通牒|1|ult|两人分 10 枚。甲只提一次，乙接受就照分，拒绝则都得零。你会给对方几枚？|把个人收益与对方会不会接受分开考虑。真人的公平感会影响结果。|孩子先匿名选接受底线，再看不同提案。换角色后对比双方理由。
+囚徒困境|2|pd|两人暗选帮忙或偷懒。都帮各得 3，都懒各得 1，一帮一懒则帮者 0、懒者 5。|固定对方动作，比较自己两种结果。再看双方都这么选时的总收益。|两人修船坞，先试一轮，再重复几轮，观察过去的选择怎样影响合作。
+合力修灯塔|2|public|四人各有 5 枚，可投入任意枚，公共池翻倍再平分给四人，未投入的归自己。|多投一枚会提高团队总额，但本人只能收回半枚。观察个人和团队得分。|在岛上用半颗星显示分红。分别尝试匿名、自愿公开和允许事先讨论。
+猜平均数的三分之二|2|beauty|多人同时填 0 至 100 的数，最接近全体平均数的三分之二获胜。|即使全报 100，目标也不超过 66⅔。若人人都会这么想，范围会再缩小。|亲子聚会同屏轮流暗选，揭晓后画出平均数与目标位置，再玩一局。
+狭桥让路|1|chicken|两船相向而来。都让路会耽误，都抢行就都退回，只有一方让时另一方先过。|我最好的选择取决于对方怎么走。双方都想抢先时结果最差。|双方背对背选航牌，第二轮增加可以事先协商的旗号，比较等待时间。
+合捕大鱼|1|stag|两人各自选捞小鱼或拉大网。小鱼稳得 2 分，大网要两人一起才各得 5 分，独自拉网得 0。|合作有更高的共同收益，但取决于你对伙伴选择的判断。|码头先同时暗选，再允许商量，讨论承诺对决策的影响。
+三岛布防|2|blotto|双方各有 10 个守卫，同时秘密分到三岛。每岛人数多的一方得分，相同不得，比分高者胜。|把全部人派往一座岛，可能大胜一处却丢掉另外两处。|改为三场拔河分配队员，揭晓后让孩子试着找一组能克制旧方案的新分配。
+一美元拍卖|2|dollar|拍卖面值 10 枚的奖券。最高者拿券，最高和第二高都按自己最后报价付钱。为什么有人出到 11 枚？|第二名停下会白付，反超后若立刻成交可能少亏。但对方也可能继续加价。|双方各给 15 枚练习筹码，每次加 1，可退出。显示停下和再加一次且对方停下的净结果。
+宝物竞拍牌 GOPS|1|gops|双方各有 1 至 5 的牌，逐轮翻出一件宝物，各暗出一张牌，高者得宝。出过的牌都用掉，最后比宝物总分。|同样一张大牌，留给后面的高价值宝物可能更划算。可从已出牌反推对方的余牌。|宝物也是 1 至 5 分各一件。平手奖品累到下一轮，末轮再平则平分。先公开顺序，再改成逐轮揭晓。
+竞价落子|2|rich|谁走下一步由双方暗中竞价决定。高价者把所报筹码交给对手，再走一步。|每多赢一次行动权，也可能让对手买下接下来的关键两步。|各 5 枚筹码玩井字棋残局。平手看轮换标记，先让孩子试一手花光的后果。
+英式加价拍卖|1|auc|从低价开始公开加价，直到无人再跟，最后出价的人按其报价支付。你的宝物只值 7 分，何时停？|先确定自己愿意付的最高价。赢下物品与获得正收益是两件事。|集市每人一张私有估值卡，每次升 1，随时退出。结算看估值减成交价。
+荷兰式降价拍卖|1|auc|价格从高往下降，第一个按停的人以当时价格成交。何时出手？|多等一格更便宜，也可能被别人先拿走。|每回合降 1，让大家同时决定是否接手。若同时要，按事先公布的顺序决定，不比手速。
+第一价格密封拍卖|2|auc|每人秘密写一个价格，最高者得物并按自己的报价付款。|出价越高通常越容易赢，赢后能留下的收益却越少。关键在于估计对方。|固定其他角色的报价，允许回放几个不同出价，比较成交和收益。
+第二价格密封拍卖|2|vick|每人暗报一次，最高者拿物，但只支付第二高价，其他人不付。|单件、独立私人估值、只看自己净收益且无预算障碍时，照真实估值报是弱占优策略。|自己估值 7，分别面对最高对手价 5 和 9。用低报、照报、高报三次对照。
+全支付拍卖|2|pay|所有人同时暗报，每个人都要付自己报的数，只有最高者得奖品。|与美元拍卖比较，三人以上时连第三名也要付。拿不到奖时付出的代价更大。|改成投入体力争锦旗，至少三人同玩，开局前说明同分如何分奖。
+最低唯一数|1|lupi|大家各写一个正整数。所有只出现一次的数字中，最小的获胜。若无人符合，本轮平局。|最小的 1 可能很多人写。试着估计别人的选择会集中在哪里。|海岛集市选 1 至 9 号摊位，不扣筹码。揭晓时划掉重复号码，留下最小单号。
+罐子里有多少钱|3|curse|大家估计同一罐贝壳的总值，各看一条带误差的线索，再暗中竞拍，最高者照自己报价付。|赢了可能说明自己是估得最乐观的人。把估值、报价、真实价值分开。|让每个角色短暂看到不同角度。多局记录竞得者的估计偏差，讨论赢家诅咒何时出现。
+残缺棋盘铺砖|1|mit|8×8 棋盘去掉对角的两个角格，能用 31 块 1×2 骨牌铺满吗？|每块盖一黑一白，而去掉的是两个同色格。面积刚好，颜色数却不配。|先任意铺，再给格子染色。允许提交无法完成，并选出能证明的理由。
+蒙眼分硬币|2|head|一堆硬币恰有 10 枚正面朝上，看不见也摸不出正反。可以翻转，如何分成正面数相同的两堆？|随手取 10 枚，若其中有若干正面，这堆的反面数就等于另一堆的正面数。|先在 8 枚里指定 3 枚正面。操作时盖住图案，提交后再揭示多种初始排列。
+百扇柜门|1|lock|100 扇柜门起初关闭。第 k 轮翻动所有编号是 k 的倍数的门。100 轮后哪些还开着？|翻动次数等于约数个数。大部分约数成对出现，平方数有一对重合。|先用 12 扇储物柜，点一个编号能回放是哪几轮动过它，再扩到 100。
+三色变色龙|3|mit|岛上三色变色龙分别有 13、15、17 只。两只异色相遇，都会变为第三色。能否最终全部同色？|每次任意两类数量之差只会不变或变化 3。比较起点和同色终点的余数。|先放少量彩色小鱼，显示三种数量。进阶时让孩子自己选想追踪的差值。
+九宫幻方|1|magic|把 1 到 9 各用一次，摆入九宫格，每行、列和两条对角线的总和都相同。|总和 45 固定，三行各 15。再找穿过中心的四条线有什么共同点。|把数字换成刻着点数的石板。每完成一条亮一条，旋转或镜像的解都接受。
+24 点|2|24|拿到四张数字牌，每张都用一次，只用加减乘除和括号，能凑出 24 吗？|先拆成 6×4 或 8×3，也可以从 25−1 反推。|从 1、2、3、4 开始，两两合成并可撤销。进阶允许中途出现分数。
+不公平硬币造公平结果|2|mit|一枚硬币正反概率不等但固定，每次独立且两面都可能出现。怎样产生公平的二选一？|成对抛掷。正反与反正概率相同，同面则整对重来。|让孩子调偏向，先预测，再模拟许多轮，统计被丢弃的次数和有效结果比例。
+三门换奖|2|monty|奖品等概率藏在三门之一。你先选，知情主持人总开一扇未选空门，有两扇可开时随机挑，再让你换。|原本选错的概率是三分之二，这时换门一定赢。原本选对时换门输。|同时播放坚持与换门两条路线，用相同藏法对照三种起点。单局输赢不判推理对错。
+地图着色|1|s|给相邻区域不同颜色，只有共边才算相邻。某些区域已着色，怎样用限定颜色完成？|多个邻居会一起排除颜色。先挑可选颜色最少的区域，再检查周边变化。|用小岛上的果园分区，从三色可解图起步。让每种颜色同时有不同纹理。
+最少步染色|2|flood|每步把左上角连在一起的同色区域整体改色，吸收相邻同色格。怎样在步数内染完整张图？|吃下最多格子未必最好。先看通往最远角落还要跨几层不同颜色。|把潮水染成珊瑚色。保留操作记录，对比先抢大片和打通窄路的用步差异。
+`.trim().split('\n').map((line,i)=>{
+ const [title,level,ref,rule,idea,island]=line.split('|')
+ return {id:i+1,num:String(i+1).padStart(2,'0'),title,level:['','入门','进阶','挑战'][level],ref,rule,idea,island,group:Math.floor(i/10)}
+})
+const first=[2,1,12,11,41,51,62],key='paw-island-logic-ideas-v1'
+let chosen=new Set(),category=-1,localOK=true
+try{chosen=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{localOK=false}
+const savedOnly=()=>$('#saved').getAttribute('aria-pressed')==='true'
+function mark(button,active){button.setAttribute('aria-pressed',String(active))}
+function report(rows){
+ $('#saved').textContent='看备选 · '+chosen.size
+ $('#report').textContent='当前 '+rows.length+' / '+data.length+' 个选题'+(rows.length?'　·　点「加入备选」收藏，点「推理与上岛玩法」看详情。':'　·　没有符合条件的条目，试试清除筛选。')+(localOK?'':' 当前只在本页面记住选择。')
+ $('#list').textContent=savedOnly()&&chosen.size?'全部备选（可复制）　'+data.filter(r=>chosen.has(r.id)).map(r=>r.num+' '+r.title).join('、'):''
+}
+function render(){
+ const q=$('input').value.toLowerCase().trim(),diff=$('select').value
+ const rows=data.filter(r=>(category<0||category===r.group)&&(!diff||diff===r.level)&&(!q||[r.num,r.title,r.rule,r.idea,r.island,groups[r.group]].join(' ').toLowerCase().includes(q))&&(!savedOnly()||chosen.has(r.id))&&($('#first').getAttribute('aria-pressed')!=='true'||first.includes(r.id))&&($('#ns').getAttribute('aria-pressed')!=='true'||r.ref==='sw'))
+ document.querySelectorAll('nav button').forEach((b,i)=>mark(b,category===i-1))
+ report(rows)
+ $('#results').innerHTML=groups.map((g,i)=>{
+ const curr=rows.filter(r=>r.group===i)
+ if(!curr.length)return ''
+ return '<h2 class="group">'+g+'<small>'+questions[i]+'</small></h2><div class="grid">'+curr.map(r=>{
+ let saved=chosen.has(r.id),[name,url]=refs[r.ref]
+ return '<article class="card"><div class="line"><small>'+r.num+'　/　'+r.level+'</small><button data-id="'+r.id+'" aria-pressed="'+saved+'">'+(saved?'已加入 ✓':'加入备选')+'</button></div><h3>'+r.title+'</h3><p>'+r.rule+'</p><div class="tail">'+(first.includes(r.id)?'<span class="tag">首批建议</span>':'')+(r.ref==='sw'?'<span class="tag">Switch 收录同类玩法</span>':'')+'</div><details><summary>推理与上岛玩法</summary><p><b>想一想　</b>'+r.idea+'</p><p><b>在岛上　</b>'+r.island+'</p><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a></details></article>'
+ }).join('')+'</div>'
+ }).join('')
+}
+$('nav').innerHTML=['全部',...groups].map((g,i)=>'<button data-cat="'+(i-1)+'">'+g+'</button>').join('')
+$('nav').onclick=e=>{if(e.target.dataset.cat!=null){category=+e.target.dataset.cat;render()}}
+$('#results').onclick=e=>{const b=e.target,id=+b.dataset.id;if(!id)return
+ if(chosen.has(id))chosen.delete(id);else chosen.add(id)
+ try{localStorage.setItem(key,JSON.stringify([...chosen]))}catch{localOK=false}
+ if(savedOnly()){render();return}
+ mark(b,chosen.has(id));b.textContent=chosen.has(id)?'已加入 ✓':'加入备选';report([...document.querySelectorAll('article')])
+}
+function resetFilters(){category=-1;$('input').value='';$('select').value='';for(const s of ['#first','#ns','#saved'])mark($(s),false)}
+for(const s of ['#first','#ns','#saved'])$(s).onclick=()=>{const flag=$(s).getAttribute('aria-pressed')!=='true';resetFilters();mark($(s),flag);render()}
+$('#reset').onclick=()=>{resetFilters();render()}
+$('input').oninput=render;$('select').onchange=render;render()
+</script></body></html>

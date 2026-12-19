@@ -27,3 +27,6 @@ release/
 Thumbs.db
 .idea/
 .vscode/
+
+# Local voice studio data
+/voice/.local/

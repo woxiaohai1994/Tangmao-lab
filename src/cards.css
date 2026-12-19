@@ -1,0 +1,13 @@
+.sg-flipMagic{--scenery:radial-gradient(ellipse at 80% 90%,#b0eddb,#489baf)}
+.sg-flipMagic .sg-board{inset:0;display:grid;place-items:center}
+.sg-flipMagic .sg-talk{left:1%;width:20%;top:50%;transform:translateY(-50%);font-size:clamp(14px,4.2cqh,22px);padding:2cqh 1.2cqw;line-height:1.35}
+.fc-board{display:grid;grid-template:repeat(var(--n),1fr)/repeat(var(--n),1fr);height:96%;width:min(52cqw,107cqh);gap:clamp(2px,.9cqh,5px)}
+.sg-board .fc-tile{min-width:0;min-height:0;background:white;padding:0;border-radius:1.7cqh;box-shadow:0 2px #31617e;border:2px solid transparent;opacity:1;filter:none}
+.sg-board .fc-tile.black{background:#14273b}
+.sg-board .fc-tile.border{border:3px solid #ffbb22}
+.sg-board .fc-tile.odd{box-shadow:inset 0 0 0 1cqh #54bdfd}
+.sg-board .fc-tile.marked{outline:3px solid #ff833d;outline-offset:-3px}
+.fc-guide{position:absolute;right:1%;width:20%;font-size:clamp(13px,4.4cqh,22px);color:#145247;background:#ffffebe6;border-radius:2cqh;text-align:center;padding:2cqh .4cqw}
+.fc-guide div{white-space:nowrap}
+.fc-guide b{color:#14273b}
+.fc-guide div+div{color:#b5401c;margin:2cqh 0}

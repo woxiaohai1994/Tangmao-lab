@@ -1,6 +1,28 @@
-# 爪爪岛
+# 爪爪岛 · 80 款益智游戏
 
-**公开版 v0.9.0 · 亲子编程学习示例**
+**非官方版本**　由 [@woxiaohai1994](https://github.com/woxiaohai1994) 在 [spw945-netizen/Tangmao-lab](https://github.com/spw945-netizen/Tangmao-lab) 公开版 v0.9.0 基础上开发和维护。沿用上游非商业许可。
+
+## 拉取后开始玩
+
+安装 Node.js 22.12 或更高版本和 npm，然后运行
+
+```sh
+git clone https://github.com/woxiaohai1994/Tangmao-lab.git
+cd Tangmao-lab
+npm ci
+npm run dev
+```
+
+打开终端显示的本机网址，首次进入先创建角色。点 **探险 → 益智游戏**，在七个分类中选游戏。手机和 iPad 请横屏使用。右上角的书本可以查看规则和家长读本，喇叭朗读本关规则。游戏进度保存在当前浏览器和访问地址下。
+
+[图鉴](./爪爪岛逻辑游戏图鉴.html)收录 80 款游戏，共 1310 关。拿贝壳 30 关，天平找轻珠 32 关，其余各 16 关。开发入口见[游戏目录](./src/logicHall.js)、[家长读本](./src/familyNotes.js)和[开发规范](./AGENTS.md)。
+
+- `npm run build` 生成可以直接打开的离线文件 `dist/index.html`。
+- `npm run build:site` 生成网页版。运行 `npm run preview -- --outDir play --port 4188 --strictPort` 后访问 [本机小岛](http://127.0.0.1:4188/)。
+- 游戏可使用设备提供的中文朗读。仓库不含私人录音、密钥或本机语音缓存。若需配音，可另开终端运行 `node voice/server.js`。macOS 也可以双击「启动爪爪岛.command」同时启动网页版和配音室。使用云端合成前请阅读[配音室说明](./voice/README.md)，相关服务可能收费。
+- 运行 `npm test` 验证规则。可选的浏览器测试需要 Chrome 和 Playwright。运行 `npm install --no-save --package-lock=false playwright@1.56.1`，构建上述两个版本并启动 4188 端口的预览后，执行 `node tools/check-landscape.mjs` 和 `node tools/check-logic.mjs`。测试使用独立的浏览器存档。
+
+## 上游项目介绍
 
 本项目分享源码的目的仅为学习、研究与技术交流。当前版本只提供源代码，不提供成品游戏、在线试玩或运营服务。使用者需自行搭建开发环境、安装依赖并从源码编译运行。根目录的 `index.html` 是 Vite 开发入口，双击无法直接运行游戏。
 
@@ -49,4 +71,4 @@ npm test
 
 上述说明用于介绍项目，具体授权范围以 [许可原文](https://polyformproject.org/licenses/noncommercial/1.0.0) 为准。再分发源码或修改版时，请附上许可原文或链接，并保留 [LICENSE](./LICENSE) 中的 `Required Notice` 和适用的第三方许可声明。
 
-第三方组件遵循各自的许可。Three.js 采用 MIT 许可，详见 [THIRD_PARTY_NOTICES](./THIRD_PARTY_NOTICES)。
+第三方组件遵循各自的许可。Three.js 和 qrcode-generator 采用 MIT 许可，详见 [THIRD_PARTY_NOTICES](./THIRD_PARTY_NOTICES)。

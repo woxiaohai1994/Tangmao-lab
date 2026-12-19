@@ -1,0 +1,31 @@
+.sg-domino,.sg-blind,.sg-locker,.sg-lizard{--scenery:linear-gradient(135deg,#a0ede2,#83c5e6)}
+.pv-tiles.ask .tg-center{right:28%}
+.pv-board{--cw:min(calc(68cqw / var(--w)),max(36px,1.35 * var(--ch)));box-shadow:none}
+.pv-tiles.zoomed .pv-board{--cw:min(calc(94cqw / var(--w)),var(--ch)*1.35)}
+.pv-board .dark-cell{background:#27405b}
+.pv-board .white-cell{background:#fffce9}
+.sg-board .pv-board .brick{background:#ffba67;border:2px solid #944618;border-radius:6px;box-shadow:none}
+.sg-board .brick.to-r{border-right:0;border-radius:6px 0 0 6px}
+.sg-board .brick.to-l{border-left:0;border-radius:0 6px 6px 0}
+.sg-board .brick.to-t{border-top:0;border-radius:0 0 6px 6px}
+.sg-board .brick.to-b{border-bottom:0;border-radius:6px 6px 0 0}
+.pv-board .picked{outline:4px solid #ec7430;outline-offset:-4px}
+.pv-proof,.pv-wrap{height:95%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;font-size:clamp(14px,5.4cqh,26px);color:#174e60}
+.pv-proof{position:absolute;right:2%;width:26%;font-size:clamp(13px,4.5cqh,21px)}
+.sg-board :is(.pv-proof,.pv-wrap) button{height:19cqh;padding:0 1cqw;min-height:0;min-width:0;border-radius:10px;font-size:inherit;background:#fff7d9;color:#754222;box-shadow:0 3px #b17d44}
+.pv-proof button{width:100%}
+.pv-wrap>div{display:flex;justify-content:center;gap:1cqw}
+.pv-wrap .icon{width:2em;height:2em;vertical-align:middle}
+.pv-wrap span,.pv-wrap>div>b{background:#fffcde;padding:2cqh 1.8cqw;border-radius:10px;white-space:nowrap}
+.pv-wrap button{min-width:16cqw!important}
+.pv-wrap .pv-many button{min-width:9cqw!important}
+.pv-wrap .locker-doors{display:grid;grid-template-columns:repeat(var(--n),min(calc(86cqw / var(--n)),15cqh));gap:2cqh 1cqw}
+.pv-wrap .locker-doors button{height:20cqh;min-width:0!important;font-size:clamp(12px,4.6cqh,23px);padding:0}
+.sg-board .pv-lock .chosen{background:#176b64;color:white}
+.sg-board .pv-lock .inspected{outline:3px dashed #ec721c}
+.pv-lock small{font-size:clamp(12px,4.7cqh,20px)}
+.pv-lock button{max-height:52px}
+.pv-hue{padding:.2em}
+.hue-0{color:#ac2425}
+.hue-1{color:#845900}
+.hue-2{color:#125aa4}

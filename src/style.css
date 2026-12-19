@@ -329,3 +329,14 @@ input{display:block;font:inherit;font-size:24px;color:var(--brown);background:#f
 .captain-offer .price{font-size:1em}
 .swimmer:not([style]){visibility:hidden}
 .training .skills+.details{margin-top:16px}
+
+/* Spoken lines without an existing dialogue area, including island greetings. */
+.voice-caption{
+  position:fixed;z-index:10;left:50%;transform:translateX(-50%);
+  top:max(calc(env(safe-area-inset-top) + 74px),15dvh);
+  width:max-content;max-width:min(88vw,38em);padding:.6em 1em;
+  color:#21594d;background:#fffeeff7;border:3px solid #fff;border-radius:20px;
+  box-shadow:0 4px #81c9ab,0 8px 20px #17483e30;pointer-events:none;
+  font-size:clamp(16px,2.5vmin,23px);line-height:1.45;overflow-wrap:anywhere;text-align:center
+}
+@media(max-height:500px){.voice-caption{top:18dvh;padding:.4em .8em}}

@@ -1,4 +1,5 @@
 import {icon} from './icons.js'
+import {maxPlayHours} from './playLimit.js'
 import './parents.css'
 
 function familyDialog(type,html){
@@ -46,18 +47,47 @@ function pinField(id,label){
 }
 
 function limitFields(){
+  const options=max=>Array.from({length:max+1},(_,n)=>'<option>'+n+'</option>').join('')
+  const presets=[[0,'暂停'],[30,'30分钟'],[60,'1小时'],[90,'1个半小时'],[120,'2小时'],[maxPlayHours*60,maxPlayHours+'小时']]
   return '<div class="family-limit">'+
-    '<label for="family-limit">每日上限 <input type="number" id="family-limit" required inputmode="numeric" min="0" max="120" step="1"> 分钟</label>'+
-    '<div class="family-presets" role="group" aria-label="快速选择分钟数">'+
-      [0,30,60,90,120].map(n=>'<button type="button" data-minutes="'+n+'">'+(n||'暂停')+'</button>').join('')+
-    '</div><small>设为 0 分钟会暂停游戏，每天最多 120 分钟。</small></div>'
+    '<div class="family-duration" role="group" aria-labelledby="family-limit-title">'+
+      '<span id="family-limit-title">每日上限</span>'+
+      '<label><select name="hours">'+options(maxPlayHours)+'</select>小时</label>'+
+      '<label><select name="minutes">'+options(59)+'</select>分钟</label></div>'+
+    '<div class="family-presets" role="group" aria-label="快速选择时长">'+
+      presets.map(([n,label])=>'<button type="button" data-minutes="'+n+'">'+label+'</button>').join('')+
+    '</div><small>每天最多 '+maxPlayHours+' 小时，设为 0 小时 0 分钟可暂停游戏。</small></div>'
+}
+
+function limitMinutes(form){
+  return Number(form.elements.hours.value)*60+Number(form.elements.minutes.value)
+}
+
+function setupDuration(form,initial){
+  const {hours,minutes}=form.elements
+  const presets=form.querySelectorAll('[data-minutes]')
+  function sync(){
+    minutes.disabled=Number(hours.value)===maxPlayHours
+    if(minutes.disabled)minutes.value='0'
+    const selected=limitMinutes(form)
+    for(const button of presets)button.setAttribute('aria-pressed',String(Number(button.dataset.minutes)===selected))
+  }
+  function select(total){
+    hours.value=Math.floor(total/60)
+    minutes.value=total%60
+    sync()
+  }
+  hours.onchange=minutes.onchange=sync
+  for(const button of presets)button.onclick=()=>select(Number(button.dataset.minutes))
+  select(initial)
 }
 
 function time(seconds){
-  return Math.floor(seconds/60)+'分'+String(seconds%60).padStart(2,'0')+'秒'
+  const hours=Math.floor(seconds/3600)
+  return (hours?hours+'小时':'')+Math.floor(seconds/60)%60+'分'+String(seconds%60).padStart(2,'0')+'秒'
 }
 
-export function familyPanel(control){
+export function familyPanel(control,onStudio){
   const rest=restPage()
   const admin=familyDialog('admin',
     '<header><h2 id="family-admin-title" tabindex="-1" autofocus>'+icon('lock')+'家长后台</h2>'+
@@ -72,6 +102,55 @@ export function familyPanel(control){
   const form=admin.querySelector('form')
   const closeButton=admin.querySelector('.family-close')
   let mode,base,verifiedPin='',busy=false
+
+  const studioOrigin='http://127.0.0.1:4190'
+  let frame,loading,unsaved=false
+  const studio=document.createElement('div')
+  studio.className='studio-page'
+  studio.innerHTML='<header><button type="button" class="studio-back">‹ 家长设置</button><strong>岛上配音</strong></header>'+
+    '<p role="status">正在连接本机配音室…</p>'
+  admin.append(studio)
+  const status=studio.querySelector('p')
+  function enterStudio(){
+    if(mode!=='edit'||!verifiedPin||frame)return
+    if(location.origin!=='http://127.0.0.1:4188'){
+      error('请在制作游戏的电脑上打开「启动爪爪岛.command」，从本机网页进入配音。离线版可播放已打包的录音。')
+      return
+    }
+    admin.classList.add('studio-open')
+    onStudio(true)
+    status.hidden=false
+    status.textContent='正在连接本机配音室…'
+    frame=document.createElement('iframe')
+    frame.title='爪爪岛配音室'
+    frame.allow='microphone'
+    frame.src=studioOrigin+'/'
+    frame.hidden=true
+    studio.append(frame)
+    loading=setTimeout(()=>{
+      status.textContent='还没连上配音室。请双击「启动爪爪岛配音室.command」，然后返回家长设置重新进入。'
+    },5500)
+    studio.querySelector('button').focus()
+  }
+  window.addEventListener('message',e=>{
+    if(!frame||e.source!==frame.contentWindow||e.origin!==studioOrigin||e.data?.type!=='paw-studio')return
+    clearTimeout(loading)
+    frame.hidden=false
+    status.hidden=true
+    unsaved=e.data.busy||e.data.changed
+  })
+  function leaveStudio(force=false){
+    if(!frame)return
+    if(!force&&unsaved&&!window.confirm('有未保存的修改或正在进行的操作。退出将中断后续生成，已提交的任务仍可能扣费。确认退出吗？'))return
+    clearTimeout(loading)
+    frame.remove()
+    frame=null
+    unsaved=false
+    admin.classList.remove('studio-open')
+    onStudio(false)
+    form.querySelector('.family-voice')?.focus()
+  }
+  studio.querySelector('button').onclick=()=>leaveStudio()
 
   function update(state){
     if(state.locked){
@@ -109,6 +188,7 @@ export function familyPanel(control){
   }
 
   function reset(state){
+    leaveStudio(true)
     verifiedPin=''
     base=state
     render(!state.storageOk?'storage':state.hasPin?'verify':'setup')
@@ -118,27 +198,20 @@ export function familyPanel(control){
     mode=next
     const setup=mode==='setup',verify=mode==='verify',storage=mode==='storage'
     const hint=storage?'请允许此网站保存本地数据，检查可用空间后重试。':
-      verify?'请输入家长密码，查看和调整每日上限。':
+      verify?'请输入家长密码，管理游玩时间和配音。':
       setup?'首次使用，请家长设置密码并记好。':'保存后立即生效，今天已玩的时间会保留。'
     const action=storage?'重试':verify?'进入设置':setup?'设置密码并保存':'保存设置'
-    form.innerHTML='<p>'+hint+'</p>'+
+    form.innerHTML=(mode==='edit'?'<button type="button" class="family-voice">'+icon('speak')+'角色配音与台词 <span>›</span></button>':'')+'<p>'+hint+'</p>'+
       (setup||verify?pinField('pin',setup?'设置密码':'家长密码'):'')+
       (setup?pinField('confirm','确认密码'):'')+
       (setup||mode==='edit'?limitFields():'')+
       (mode==='edit'?'<button type="button" class="family-change" aria-expanded="false">更改家长密码</button><div class="family-new"></div>':'')+
       '<div class="family-error" role="alert"></div>'+
       '<button type="submit">'+icon(verify?'lock':'check')+action+'</button>'
-    const limit=form.querySelector('#family-limit')
-    if(!limit)return
-    const presets=form.querySelectorAll('[data-minutes]')
-    const highlight=()=>{
-      for(const button of presets)button.setAttribute('aria-pressed',String(button.dataset.minutes===limit.value))
-    }
-    limit.value=base.limit
-    limit.oninput=highlight
-    limit.onfocus=()=>limit.select()
-    for(const button of presets)button.onclick=()=>{limit.value=button.dataset.minutes;highlight()}
-    highlight()
+    if(!setup&&mode!=='edit')return
+    setupDuration(form,base.limit)
+    const voice=form.querySelector('.family-voice')
+    if(voice)voice.onclick=enterStudio
     const change=form.querySelector('.family-change')
     if(change)change.onclick=()=>{
       const expand=change.getAttribute('aria-expanded')!=='true'
@@ -160,6 +233,7 @@ export function familyPanel(control){
 
   function close(){
     if(busy||!admin.open)return
+    if(frame)return leaveStudio()
     verifiedPin=''
     form.replaceChildren()
     admin.close()
@@ -184,27 +258,25 @@ export function familyPanel(control){
     const primary=form.querySelector('#family-pin')
     const confirm=form.querySelector('#family-confirm')
     const next=form.querySelector('#family-new-pin')
-    const limit=form.querySelector('#family-limit')
     const pin=primary?.value??verifiedPin
     if(!/^[0-9]{4,6}$/.test(pin))return error('请填写 4～6 位数字密码。',primary)
     if(next&&!/^[0-9]{4,6}$/.test(next.value))return error('新密码需要 4～6 位数字。',next)
     if(confirm&&confirm.value!==(next?.value??pin))return error('两次输入的密码不同，请再试一次。',confirm)
-    if(limit&&(!limit.validity.valid||!Number.isInteger(limit.valueAsNumber)))
-      return error('请选择 0～120 之间的整数分钟。',limit)
     error('')
     busy=true
     closeButton.disabled=true
-    for(const el of form.elements)el.disabled=true
+    const enabled=Array.from(form.elements).filter(el=>!el.disabled)
+    for(const el of enabled)el.disabled=true
     let result
     try{
       result=verifying?await control.verify(pin):
-        await control.configure({pin,limit:limit.valueAsNumber,newPin:next?.value})
+        await control.configure({pin,limit:limitMinutes(form),newPin:next?.value})
     }catch{
       result={ok:false,error:'暂时无法保存，请稍后重试。'}
     }finally{
       busy=false
       closeButton.disabled=false
-      for(const el of form.elements)el.disabled=false
+      for(const el of enabled)el.disabled=false
     }
     const latest=control.snapshot()
     if(!result.ok){
@@ -212,8 +284,9 @@ export function familyPanel(control){
       update(latest)
       return error(result.error,form.querySelector('#family-pin'))
     }
-    if(verifying){
-      if(changed(latest))return update(latest)
+    if(verifying||mode==='setup'){
+      if(verifying&&changed(latest))return update(latest)
+      base=latest
       verifiedPin=pin
       render('edit')
       admin.querySelector('h2').focus()

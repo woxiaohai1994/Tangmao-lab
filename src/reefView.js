@@ -1,6 +1,6 @@
 import {i,ib,big,button} from './views.js'
 import {createPuzzle,resetPuzzle,playPuzzle,puzzleHint} from './reefPuzzles.js'
-import {say,play} from './sound.js'
+import {say,play,captionText} from './sound.js'
 
 export const reefs=['珊瑚花园','沉船','水晶洞']
 export const reefGuides=[
@@ -72,11 +72,14 @@ export function startReef(id,host,s,save,burst){
       button('resetReef',i('swap')+'重来','reef-reset')+'</div>'
     host.innerHTML='<section class="reef-puzzle reef-'+id+(p.solved?' complete':'')+'"><header>'+ib('ocean','back','海底地图')+
       '<b>'+id+' · '+reefs[id-1]+'</b>'+ib('say','speak','再听一遍')+'</header>'+content+'</section>'
+    const note=host.querySelector('.reef-instructions')
+    if(note&&captionText(guide)!==guide)note.textContent=captionText(guide)
   }
+  const explain=()=>say(guide,undefined,host.querySelector('.reef-instructions'))
   paint()
-  say(guide)
+  explain()
   return (act,k)=>{
-    if(act==='say'){say(p.solved?'真棒，谜题解开啦！':guide);return}
+    if(act==='say'){p.solved?say('真棒，谜题解开啦！'):explain();return}
     if(p.solved)return
     if(act==='resetReef'){
       resetPuzzle(p)

@@ -1,0 +1,25 @@
+.sg-nim{--scenery:linear-gradient(165deg,#91dfde,#44abd0)}
+.sg-chomp{--scenery:linear-gradient(#ffd59d,#eb9f69)}
+.tk-stones,.tk-choc{box-shadow:none;--cw:min(calc(94cqw / var(--w)),max(44px,var(--ch)*1.15))}
+.sg-board .tk-stones button{background:#08729342;border:1px solid #d2f6f9;box-shadow:none;border-radius:26%}
+.tk-stones button:disabled{opacity:1}
+.tk-gone{font-size:clamp(16px,8cqh,30px);color:#fffc}
+.sg-board .tk-choc button{border-radius:15%;background:linear-gradient(150deg,#ae633b,#763918);border:1px solid #561f11;box-shadow:inset 0 3px #d99057,inset 0 -4px #5b2b1c}
+.sg-board .tk-choc button.tk-bitter{background:#442037;color:#ffe28e;font-size:clamp(23px,11cqh,48px)}
+.sg-bar button.tk-first,.sg-board .tk-choc button.marked{outline:4px solid #ffe83a;outline-offset:-4px}
+.sg-ends{--scenery:linear-gradient(135deg,#b5f0d0,#5fc9d9)}
+.tk-row{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10cqh;color:#184957;font-size:clamp(17px,7cqh,30px)}
+.tk-row b .icon{height:12cqh;width:12cqh;vertical-align:middle}
+.tk-row>div{display:flex;gap:.5cqw;align-items:center}
+.tk-slot,.sg-board .tk-row button{width:min(calc(91cqw / var(--n)),24cqh);aspect-ratio:1;display:grid;place-items:center;position:relative;padding:0;font-size:clamp(15px,5.9cqh,28px);line-height:1;color:#70400b}
+.tk-slot .icon{width:80%;height:80%;position:absolute;bottom:68%}
+.sg-board .tk-row button{min-height:40px;background:#ffdc70;border-radius:50%;box-shadow:inset 0 0 0 3px #ffc444,0 3px #b96720;opacity:1}
+.sg-board .tk-row .tk-end{background:#fff3a5;outline:3px solid #11705d}
+.sg-board .tk-row button.marked{outline:4px solid #f77610}
+.sg-dots{--scenery:linear-gradient(#fff1be,#fbd59b)}
+.dot-map .dot-open{stroke:#bd9d76;stroke-width:2;stroke-dasharray:4 5}
+.dot-map .dot-cat{stroke:#09766d}
+.dot-map .dot-dog{stroke:#bd4e17}
+.dot-map .dot-fixed{stroke:#534639}
+.dot-owner{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.dot-owner .icon{width:calc(var(--size)*.8);height:calc(var(--size)*.8)}

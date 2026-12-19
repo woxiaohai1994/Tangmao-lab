@@ -2,10 +2,11 @@
 // This is a family setting, not a server-side account or a tamper-proof clock.
 const settingsKey='paw.public.family.v1'
 const clockKey='paw.public.minutes.v1'
-const maxMinutes=120
+const defaultMinutes=120
+export const maxPlayHours=8
 const minute=60000
 const iterations=100000
-const validLimit=n=>Number.isInteger(n)&&n>=0&&n<=maxMinutes
+const validLimit=n=>Number.isInteger(n)&&n>=0&&n<=maxPlayHours*60
 const validPin=s=>typeof s==='string'&&/^[0-9]{4,6}$/.test(s)
 const error=msg=>({ok:false,error:msg})
 const storageError='请允许浏览器保存本地数据，再重新打开游戏。'
@@ -69,7 +70,7 @@ async function derive(crypto,pin,salt){
 }
 
 function settings(raw){
-  if(raw===null)return {limit:maxMinutes}
+  if(raw===null)return {limit:defaultMinutes}
   const data=JSON.parse(raw)
   if(!validLimit(data?.limit)||!/^[0-9a-f]{32}$/.test(data.salt)||!/^[0-9a-f]{64}$/.test(data.digest))
     throw Error('无效的家长设置')
@@ -166,7 +167,7 @@ export function createPlayLimit({
 
   async function authorize(pin,change){
     if(!validPin(pin))return error('请输入 4 到 6 位数字密码。')
-    if(change&&!validLimit(change.limit))return error('每天可以设置 0 到 120 分钟。')
+    if(change&&!validLimit(change.limit))return error('每日上限须在 0 到 '+maxPlayHours+' 小时之间，精确到分钟。')
     if(change?.newPin&&!validPin(change.newPin))return error('新密码需要 4 到 6 位数字。')
     try{
       const db=store(),raw=db.getItem(settingsKey),config=settings(raw)

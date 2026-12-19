@@ -1,3 +1,4 @@
+import {voicePage} from './voice/pack.js'
 import {defineConfig} from 'vite'
 import {readFileSync} from 'node:fs'
 
@@ -40,7 +41,7 @@ export default defineConfig(({mode})=>({
           .replace(/<link rel="stylesheet"[^>]+>/,()=>'<style>'+css.source+'</style>')
           .replace(/<script type="module"[^>]+><\/script>/,()=>'<script type="module">\n/*! '+copyright+' */\n'+code+'\n</script>')
         if(html.includes(js.fileName)||html.includes(css.fileName)||!html.includes(copyright))throw new Error('Failed to inline game assets')
-        page.source=html
+        page.source=voicePage(html,'voice/.local',mode==='server'?asset=>this.emitFile(asset):null)
         delete bundle[js.fileName]
         delete bundle[css.fileName]
       }

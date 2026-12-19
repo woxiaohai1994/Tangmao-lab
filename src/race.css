@@ -1,0 +1,18 @@
+.sg-racing{--scenery:linear-gradient(#a3e4ff,#fff3c6 35%,#ace37c 36%,#89cd76)}
+.race-wrap{display:flex;position:absolute;inset:1% 2% 4%;gap:3%;font-size:clamp(13px,4.3cqh,24px);text-align:center;color:#684027}
+.race-meet,.race-panel{display:flex;flex-direction:column;gap:1cqh}
+.race-meet{width:56%}
+.race-field{display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);flex:1;min-height:0;gap:1.65cqh .8cqw}
+.sg-board .race-horse{background:#fff7da;box-shadow:0 2px #ba7439;min-height:0;padding:0;border-radius:2cqh;font-size:clamp(13px,5cqh,25px);gap:3%;position:relative}
+.race-horse .icon{height:95%;width:52%;position:absolute;left:3%}
+.race-horse b{margin-left:50%}
+.sg-board .race-horse.selected{background:#007e70;color:white;box-shadow:0 2px #074e55}
+.race-horse:disabled{opacity:1}
+.race-panel{background:#fff9e6;border-radius:3cqh;padding:2cqh .8cqw;flex:1;min-width:0;box-shadow:0 1cqh #e3ad62}
+.race-log{flex:1;min-height:0;overflow:auto;padding-block:1cqh;color:#16655d}
+.race-result,.race-current{display:flex;align-items:center;gap:1cqw;padding:1.6cqh 0;border-top:1px dashed #d9b984}
+.race-result small{width:12%;color:#88501f}
+.race-result b{width:13%;background:#c0f1dc;border-radius:12px}
+.race-current{padding-bottom:0}
+.race-current span{flex:1;font-size:clamp(12px,4cqh,21px);letter-spacing:0}
+.sg-board .race-current button{padding:1.4cqh .8cqw;background:#ffd483;font-size:inherit;border-radius:2cqh}
